@@ -243,6 +243,34 @@ semaines de chantier. Mesurer avant de concevoir.
 | **début mai 2027** | **Fermeture de la micro-entreprise.** Clôture Stripe. Les soldes acquis restent utilisables. |
 | ensuite | ProfAssist gratuit, ~12 €/an. |
 
+### Bascule du 14 janvier 2027 : calendrier (plan du 07/12/2026)
+
+Préparation sans déploiement pendant les conseils de classe (jusqu'au 18/12) :
+mesure de l'usage par outil dans `credit_ledger`, code et banc d'essai par outil,
+lecture de la qualité par l'exploitant. Puis une bascule à la fois pendant les
+vacances, chacune suivie de sa fenêtre d'observation :
+
+| Date | Outil | Fonctions à déployer |
+|---|---|---|
+| sam. 19/12 | Communications | `communication`, `reply`, `communication-brief`, `communication-revise` |
+| mar. 22/12 | Exercices | `exercises` |
+| sam. 26/12 | Séances | `lessons` |
+| mar. 29/12 | Scénarios | `scenario` |
+| sam. 02/01 | Chat documentaire (admin, s'il est conservé) | `rag-chat`, `rag-ingest` |
+
+Une bascule peut glisser jusqu'au 08/01, pas au-delà : la semaine de rentrée
+(04 → 13/01) est la seule observation en usage réel avec retour arrière possible.
+Après chaque déploiement : une génération réelle, puis contrôle dans
+`credit_ledger` (colonne `model` à `gpt-6-luna`, crédits proches de ceux du banc).
+
+Constats qui ont fixé le plan : séances, scénarios, exercices et le module partagé
+des communications n'envoyaient pas `reasoning_effort`, si bien que Luna y aurait
+raisonné au niveau par défaut (2,5 fois plus de tokens, 4 fois plus de temps) ;
+scénarios et communications facturent les tokens réels sans plafond ; aucune
+réponse n'est diffusée au fil de l'eau, et une Edge Function est coupée vers 150 s.
+Décisions ouvertes : communications déployées en une seule étape, sort du chat
+documentaire, plafond du coût des scénarios.
+
 ### Extinction du mode managé : elle est automatique
 
 Le système refuse déjà une génération lorsque le solde atteint zéro. Une fois les

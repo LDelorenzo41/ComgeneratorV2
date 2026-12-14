@@ -241,8 +241,8 @@ Réponds UNIQUEMENT avec un objet JSON valide, sans balise markdown, sans texte 
 
     const prompt = isReplyMode ? replyPrompt : createPrompt;
 
-    // Marges larges : une réponse tronquée casse le JSON (gpt-5-mini consomme
-    // en plus des tokens de raisonnement sur ce plafond)
+    // Marges larges : une réponse tronquée casse le JSON (un modèle qui raisonne
+    // consomme en plus des tokens de raisonnement sur ce plafond)
     const tokenLimit = aiConfig.reasoning ? 4000 : 2500;
 
     try {

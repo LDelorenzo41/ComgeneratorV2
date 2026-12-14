@@ -1,0 +1,177 @@
+[
+  {
+    "fonction": "communication",
+    "titre": "Parent : oublis de tenue, proposition de rendez-vous",
+    "entree": {
+      "destinataire": "Parent d'élève",
+      "ton": "Neutre",
+      "contenu": "Lucas Martin, 4e B. Troisième oubli de tenue de sport ce mois-ci (6, 13 et 20 novembre). La tenue est obligatoire pour des raisons d'hygiène et de sécurité. Proposer un rendez-vous jeudi 17 h ou vendredi 16 h.",
+      "signature": "M. Durand, professeur d'EPS"
+    },
+    "objet": true,
+    "attendus": ["Lucas", "4e ?B", "jeudi", "17 ?h", "vendredi", "16 ?h", "tenue"],
+    "aide": [1000, 2000]
+  },
+  {
+    "fonction": "communication",
+    "titre": "Parents de la classe : sortie au musée",
+    "entree": {
+      "destinataire": "Parents d'élèves",
+      "ton": "Détendu",
+      "contenu": "Sortie au musée des Beaux-Arts le vendredi 12 février pour la classe de 5e A. Départ 8 h 15 devant le collège, retour vers 16 h 30. Participation de 8 €. Autorisation signée à rendre avant le 5 février. Prévoir un pique-nique.",
+      "signature": "Mme Lefèvre, professeure principale de 5e A"
+    },
+    "objet": true,
+    "attendus": ["12 février", "8 ?h ?15", "16 ?h ?30", "8 ?€", "5 février", "pique-nique", "autorisation"],
+    "aide": [1000, 2000]
+  },
+  {
+    "fonction": "communication",
+    "titre": "Collègues : surveillants pour le cross",
+    "entree": {
+      "destinataire": "Collègue(s)",
+      "ton": "Neutre",
+      "contenu": "Cross du collège le mardi 17 mars de 13 h 30 à 16 h au parc municipal. Besoin de 6 collègues pour surveiller le parcours. Inscription sur le tableau de la salle des professeurs avant le 6 mars. Les cours de l'après-midi sont banalisés pour les classes de 6e et de 5e."
+    },
+    "objet": true,
+    "attendus": ["17 mars", "13 ?h ?30", "16 ?h", "6 mars", "parc", "\\b6\\b|six"],
+    "aide": [1000, 2000]
+  },
+  {
+    "fonction": "communication",
+    "titre": "Direction, ton strict : tapis de gymnastique dangereux",
+    "entree": {
+      "destinataire": "Chef(fe) d'établissement / Chef(fe) adjoint",
+      "ton": "Stricte",
+      "contenu": "Trois tapis de gymnastique du gymnase sont déchirés. Une élève a failli se blesser lundi en se prenant le pied dans une déchirure. Je demande leur remplacement avant le début du cycle de gymnastique, le 2 mars. En attendant, ces tapis sont retirés et le cycle est compromis.",
+      "signature": "M. Durand, coordonnateur EPS"
+    },
+    "objet": true,
+    "attendus": ["tapis", "2 mars", "remplac"],
+    "aide": [1000, 2000]
+  },
+  {
+    "fonction": "communication",
+    "titre": "Rapport d'incident : bousculade au gymnase",
+    "entree": {
+      "destinataire": "Rapport d'incident",
+      "ton": "Neutre",
+      "contenu": "Mardi 10 mars, 10 h 05, gymnase, cours d'EPS de 5e A. Bousculade entre Yanis B. et Théo L. pendant l'échauffement. Théo est tombé, douleur au poignet gauche, accompagné à l'infirmerie à 10 h 10 par un camarade. Yanis a dit : « Il m'a cherché ». J'ai séparé les élèves immédiatement et prévenu la vie scolaire. La famille de Théo a été prévenue par téléphone à 11 h par l'infirmière.",
+      "signature": "M. Durand, professeur d'EPS"
+    },
+    "attendus": ["10 ?h ?05", "gymnase", "infirmerie", "Yanis", "Théo", "poignet", "Il m'a cherché"],
+    "aide": [2000, 4000]
+  },
+  {
+    "fonction": "communication",
+    "titre": "Commission disciplinaire : bilan d'un élève (cas le plus long)",
+    "entree": {
+      "destinataire": "Commission disciplinaire",
+      "ton": "Neutre",
+      "contenu": "Kevin R., 4e C. Depuis la rentrée de septembre : 7 exclusions de cours (dont 3 en EPS), insolences répétées envers deux enseignantes, refus de travail en mathématiques et en français. 12 novembre : a jeté le sac d'un camarade par la fenêtre. 3 décembre : altercation verbale avec un surveillant dans la cour. Mesures déjà prises : 2 retenues, rencontre avec la famille le 20 novembre (mère présente, coopérative), fiche de suivi quotidienne depuis le 25 novembre, peu respectée. Résultats en baisse : 11 de moyenne l'an dernier, 7 actuellement. Bon comportement en atelier de technologie. Situation qui s'aggrave depuis novembre.",
+      "signature": "Mme Lefèvre, professeure principale de 4e C"
+    },
+    "attendus": ["CONTEXTE", "FAITS", "ANALYSE", "PROPOSITION", "CONCLUSION", "fiche de suivi", "12 novembre", "technologie"],
+    "aide": [2000, 4000]
+  },
+  {
+    "fonction": "reply",
+    "titre": "Réponse à un parent qui ne comprend pas la note d'EPS",
+    "entree": {
+      "message": "Bonjour Monsieur, ma fille Emma (3e D) a eu 9/20 au cycle de demi-fond alors qu'elle s'est beaucoup entraînée. Je ne comprends pas cette note. Comment est-elle calculée ? Pourrions-nous en parler ? Cordialement, Mme Petit",
+      "ton": "Neutre",
+      "objectifs": "Expliquer la notation : 12 points pour la performance, 8 points pour les progrès et la régularité. Reconnaître l'investissement d'Emma. Accepter le rendez-vous et proposer jeudi 17 h.",
+      "signature": "M. Durand, professeur d'EPS"
+    },
+    "attendus": ["Emma", "\\b12\\b", "\\b8\\b", "jeudi", "17 ?h"],
+    "aide": [1000, 2000]
+  },
+  {
+    "fonction": "reply",
+    "titre": "Réponse détendue à une collègue : échange de créneau refusé",
+    "entree": {
+      "message": "Salut, est-ce que tu pourrais me laisser le gymnase le mardi de 10 h à 12 h pendant les trois prochaines semaines ? J'ai un cycle de badminton à finir avant les vacances. Merci ! Claire",
+      "ton": "Détendu",
+      "objectifs": "Refuser gentiment : j'utilise le gymnase le mardi de 10 h à 12 h pour mon cycle de gymnastique avec les 6e. Proposer à la place le jeudi de 14 h à 16 h, libre les trois prochaines semaines."
+    },
+    "attendus": ["jeudi", "14 ?h", "16 ?h", "gymnastique"],
+    "aide": [1000, 2000]
+  },
+  {
+    "fonction": "reply",
+    "titre": "Réponse stricte à un parent qui conteste une retenue",
+    "entree": {
+      "message": "Monsieur, je trouve inadmissible que mon fils Hugo ait une retenue pour un simple oubli de tenue. Ce n'est pas un crime ! Je demande l'annulation de cette sanction. M. Garnier",
+      "ton": "Stricte",
+      "objectifs": "Maintenir la retenue. Rappeler la règle du règlement intérieur présentée en début d'année : retenue au troisième oubli de tenue, Hugo en est à son quatrième. Proposer un échange téléphonique si le parent le souhaite.",
+      "signature": "M. Durand, professeur d'EPS"
+    },
+    "attendus": ["Hugo", "retenue", "règlement", "quatrième|4e oubli|quatre"],
+    "aide": [1000, 2000]
+  },
+  {
+    "fonction": "communication-brief",
+    "titre": "Analyse d'un brouillon dicté : parents d'une élève",
+    "entree": {
+      "brouillon": "euh alors c'est pour les parents de Léa Dubois en 3e C elle a encore oublié ses affaires de piscine c'est la troisième fois ce trimestre faudrait que je les voie je suis dispo jeudi soir ou vendredi midi et aussi leur dire que le certificat médical doit être rendu avant les vacances"
+    },
+    "destinataire": "Parent d'élève",
+    "attendus": ["Léa", "3e ?C", "piscine", "jeudi", "vendredi", "certificat"],
+    "aide": [800, 1600]
+  },
+  {
+    "fonction": "communication-brief",
+    "titre": "Analyse d'un brouillon : rapport d'incident vécu",
+    "entree": {
+      "brouillon": "ce matin vers 10 h dans le couloir du bâtiment B j'ai vu Nathan de 4e A pousser Sami contre les casiers Sami s'est cogné la tête il avait une bosse je les ai séparés et emmenés à la vie scolaire"
+    },
+    "destinataire": "Rapport d'incident",
+    "pointDeVue": "premiere",
+    "attendus": ["Nathan", "Sami", "10 ?h", "b[aâ]timent B", "vie scolaire"],
+    "aide": [800, 1600]
+  },
+  {
+    "fonction": "communication-brief",
+    "titre": "Analyse en mode réponse : une question restée sans réponse",
+    "entree": {
+      "messageRecu": "Bonjour, la sortie de vendredi au parc des Mées est-elle maintenue malgré la grève des bus ? Et faut-il prévoir un pique-nique ? Merci, Mme Roux",
+      "brouillon": "oui c'est maintenu on y va à pied départ 9 h prévoir des chaussures de marche"
+    },
+    "attendus": ["maintenu", "pied", "9 ?h", "chaussures"],
+    "manquesAttendus": ["pique-nique|repas|déjeuner"],
+    "aide": [800, 1600]
+  },
+  {
+    "fonction": "communication-revise",
+    "titre": "Retouche « Plus court »",
+    "entree": {
+      "kind": "shorter",
+      "texte": "Objet : Oublis répétés de la tenue d'EPS\n\nMadame, Monsieur,\n\nJe me permets de vous contacter au sujet de votre fils Lucas Martin, élève de 4e B. Depuis le début du mois, Lucas a oublié sa tenue de sport à trois reprises, les 6, 13 et 20 novembre. Je tiens à vous rappeler que la tenue est obligatoire en EPS, pour des raisons d'hygiène et de sécurité, et qu'elle conditionne sa participation au cours.\n\nCes oublis l'empêchent de pratiquer dans de bonnes conditions et pénalisent ses apprentissages, alors même que Lucas montre de réelles qualités lorsqu'il participe.\n\nAfin d'en discuter ensemble et de trouver une solution, je vous propose un rendez-vous le jeudi à 17 h ou le vendredi à 16 h, selon vos disponibilités. N'hésitez pas à me faire savoir le créneau qui vous convient le mieux.\n\nJe vous remercie par avance de votre attention et reste à votre disposition pour toute question.\n\nVeuillez agréer, Madame, Monsieur, l'expression de mes salutations distinguées.\n\nM. Durand, professeur d'EPS"
+    },
+    "signature": "M. Durand, professeur d'EPS",
+    "attendus": ["Lucas", "4e ?B", "jeudi", "17 ?h", "vendredi", "16 ?h"],
+    "aide": [600, 1400]
+  },
+  {
+    "fonction": "communication-revise",
+    "titre": "Retouche « Plus chaleureux »",
+    "entree": {
+      "kind": "warmer",
+      "texte": "Objet : Oublis répétés de la tenue d'EPS\n\nMadame, Monsieur,\n\nVotre fils Lucas Martin, élève de 4e B, a oublié sa tenue de sport à trois reprises ce mois-ci, les 6, 13 et 20 novembre. La tenue est obligatoire en EPS pour des raisons d'hygiène et de sécurité.\n\nJe vous propose un rendez-vous le jeudi à 17 h ou le vendredi à 16 h.\n\nVeuillez agréer, Madame, Monsieur, mes salutations distinguées.\n\nM. Durand, professeur d'EPS"
+    },
+    "signature": "M. Durand, professeur d'EPS",
+    "attendus": ["Lucas", "4e ?B", "jeudi", "17 ?h", "vendredi", "16 ?h"],
+    "aide": [600, 1400]
+  },
+  {
+    "fonction": "communication-revise",
+    "titre": "Retouche « Plus ferme »",
+    "entree": {
+      "kind": "firmer",
+      "texte": "Objet : Petit point sur la tenue d'EPS\n\nBonjour,\n\nJe voulais vous signaler que Lucas Martin (4e B) a un peu oublié sa tenue de sport ces derniers temps : les 6, 13 et 20 novembre. Ce serait bien qu'il pense à l'apporter, c'est important pour l'hygiène et la sécurité.\n\nSi vous voulez, on peut se voir jeudi à 17 h ou vendredi à 16 h.\n\nBonne journée,\n\nM. Durand, professeur d'EPS"
+    },
+    "signature": "M. Durand, professeur d'EPS",
+    "attendus": ["Lucas", "4e ?B", "jeudi", "17 ?h", "vendredi", "16 ?h"],
+    "aide": [600, 1400]
+  }
+]

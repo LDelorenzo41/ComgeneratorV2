@@ -1,6 +1,6 @@
 // supabase/functions/communication/index.ts
-// VERSION AVEC CHOIX DE MODÈLE IA (GPT-4.1-mini par défaut, GPT-5 mini, Mistral Medium)
-// et DÉBIT DES CRÉDITS CÔTÉ SERVEUR (lot 1) :
+// Modèle IA résolu par resolveAIConfig (_shared/ai.ts) : GPT-6 Luna par défaut
+// (constante DEFAUT_LUNA). DÉBIT DES CRÉDITS CÔTÉ SERVEUR (lot 1) :
 //   - vérification du solde avant génération (402 si épuisé)
 //   - plafond de requêtes par minute (429)
 //   - débit du coût réel via consume_credits, tracé dans credit_ledger

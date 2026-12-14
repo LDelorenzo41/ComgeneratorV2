@@ -12,7 +12,17 @@ export interface AIConfig {
   /** Le modèle consacre une partie du plafond de tokens à son raisonnement :
    *  les fonctions lui réservent un plafond plus haut (GPT-5 mini, GPT-6 Luna). */
   reasoning?: boolean;
+  /** Niveau de raisonnement envoyé en Chat Completions (`reasoning_effort`),
+   *  pour les modèles qui l'acceptent ; absent, le paramètre n'est pas envoyé. */
+  reasoningEffort?: string;
 }
+
+// Modèle par défaut des quatre fonctions de communication (communication,
+// reply, communication-brief, communication-revise) : GPT-6 Luna, en
+// remplacement de gpt-4.1-mini, retiré par OpenAI le 14/01/2027.
+// Retour arrière possible jusqu'au 13/01/2027 : passer à false, puis
+// redéployer les quatre fonctions.
+const DEFAUT_LUNA = true;
 
 /** Erreur API IA, porteuse du statut HTTP amont. */
 export class AIApiError extends Error {
@@ -26,8 +36,9 @@ export class AIApiError extends Error {
 
 /**
  * Résout la configuration API selon le choix de modèle de l'utilisateur.
- * `defaultModel` permet de préserver le défaut propre à chaque fonction
- * (communication/reply : gpt-4.1-mini ; generate : gpt-4o-mini…).
+ * Sans choix (cas de toutes les requêtes depuis le 08/11/2026) : GPT-6 Luna si
+ * DEFAUT_LUNA vaut true, sinon `defaultModel` (gpt-4.1-mini, comportement
+ * historique des fonctions de communication).
  */
 export function resolveAIConfig(
   aiModel: string | undefined,
@@ -47,8 +58,9 @@ export function resolveAIConfig(
     isResponsesAPI: false
   };
 
-  // Modèle par défaut : comportement actuel inchangé
+  // Modèle par défaut : GPT-6 Luna (DEFAUT_LUNA), sinon gpt-4.1-mini
   if (!aiModel || aiModel === 'default') {
+    if (DEFAUT_LUNA) return resolveAIConfig('gpt-6-luna', openaiKey, mistralKey);
     return defaultConfig;
   }
 
@@ -69,7 +81,7 @@ export function resolveAIConfig(
   }
 
   // GPT-6 Luna : remplaçant officiel de gpt-4o-mini et gpt-4.1-mini, retirés par
-  // OpenAI le 14/01/2027. Proposé en option avant d'en faire le modèle par défaut.
+  // OpenAI le 14/01/2027 ; modèle par défaut quand DEFAUT_LUNA vaut true.
   // Testé le 08/11/2026 (scripts/tester-modele.mjs) : Chat Completions, max_tokens
   // refusé au profit de max_completion_tokens, temperature non envoyée, une partie
   // du plafond consommée par le raisonnement (d'où reasoning: true).
@@ -84,7 +96,13 @@ export function resolveAIConfig(
       tokenParamName: 'max_completion_tokens',
       supportsTemperature: false,
       isResponsesAPI: false,
-      reasoning: true
+      reasoning: true,
+      // Raisonnement désactivé, comme pour les appréciations et les synthèses :
+      // au niveau par défaut, une génération longue consommait 2,5 fois plus de
+      // tokens (donc de crédits) et durait 4 fois plus longtemps qu'avec
+      // gpt-4.1-mini (test du 08/11/2026).
+      // À valider au banc d'essai (scripts/banc-communications.mjs).
+      reasoningEffort: 'none'
     };
   }
 
@@ -108,6 +126,7 @@ export function resolveAIConfig(
 
   // Fallback : modèle par défaut si choix non reconnu
   console.warn(`Modèle non reconnu: ${aiModel}, utilisation du modèle par défaut`);
+  if (DEFAUT_LUNA) return resolveAIConfig('gpt-6-luna', openaiKey, mistralKey);
   return defaultConfig;
 }
 
@@ -149,11 +168,12 @@ export async function callAI(
       }
     };
   } else {
-    // API Chat Completions (GPT-4.1-mini, Mistral)
+    // API Chat Completions (GPT-4.1-mini, GPT-6 Luna, Mistral)
     requestBody = {
       model: aiConfig.model,
       messages: [{ role: 'user', content: prompt }],
       ...(aiConfig.supportsTemperature && { temperature: opts?.temperature ?? 0.7 }),
+      ...(aiConfig.reasoningEffort && { reasoning_effort: aiConfig.reasoningEffort }),
       ...(opts?.jsonObject && { response_format: { type: 'json_object' } }),
       [aiConfig.tokenParamName]: tokenLimit
     };
