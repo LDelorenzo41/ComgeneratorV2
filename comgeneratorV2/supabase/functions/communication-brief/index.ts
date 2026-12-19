@@ -278,9 +278,10 @@ Réponds UNIQUEMENT avec un objet JSON valide, sans balise markdown, sans texte 
       }
 
       if (!parsed || !contenu) {
-        // Le début de la réponse brute est journalisé pour diagnostic
-        // (Dashboard → Edge Functions → communication-brief → Logs)
-        console.error(`[communication-brief] JSON inexploitable (${aiConfig.model}):`, content.slice(0, 500));
+        // Journalisé pour diagnostic (Dashboard → Edge Functions →
+        // communication-brief → Logs) : le modèle et la longueur seulement,
+        // jamais la réponse, qui reformule le brouillon et peut nommer des élèves.
+        console.error(`[communication-brief] JSON inexploitable (${aiConfig.model}) : ${content.length} caractères`);
         return jsonResponse(corsHeaders, 500, {
           error: "L'analyse du brouillon a échoué. Veuillez réessayer."
         });
