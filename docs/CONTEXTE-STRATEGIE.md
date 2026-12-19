@@ -271,6 +271,18 @@ réponse n'est diffusée au fil de l'eau, et une Edge Function est coupée vers 
 Décisions ouvertes : communications déployées en une seule étape, sort du chat
 documentaire, plafond du coût des scénarios.
 
+**Communications, banc du 19/12/2026** (`scripts/banc-communications.mjs`,
+2 passages × 15 cas sur les 4 fonctions) : 30 réponses exploitables sur 30 pour
+chaque variante, aucune tronquée, aucune alerte. GPT-6 Luna sans raisonnement :
++4 % de crédits en moyenne (messages +10 %, tirés par le bilan de commission,
+2 336 → 3 087 à 3 407 tokens ; réponses −5 % ; analyse +1 % ; retouches stables),
+2,7 s en moyenne contre 3,8 s, 19,4 s au plus. Plus fidèle que gpt-4.1-mini, qui
+invente une année et des suites dans le rapport d'incident ; analyse du brouillon
+plus pertinente (manques signalés, ton). Niveau `low` : aucun gain visible, +9 %.
+Défaut relevé : « Madame la Directrice, » systématique vers la direction, exemple
+du prompt pris à la lettre. La bascule ne change pas les coûts au point de modifier
+l'aide, qui surestimait déjà messages et retouches avec gpt-4.1-mini.
+
 ### Extinction du mode managé : elle est automatique
 
 Le système refuse déjà une génération lorsque le solde atteint zéro. Une fois les

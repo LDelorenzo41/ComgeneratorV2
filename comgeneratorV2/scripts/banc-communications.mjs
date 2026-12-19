@@ -115,9 +115,12 @@ globalThis.fetch = async (url, init = {}) => {
 
 // --- Contrôles automatiques
 const texteProduit = (cas, res) => (cas.fonction === 'communication-brief' ? res.contenu : res.content) || '';
+// Typographie française des modèles : apostrophe courbe, espaces insécables
+// (« d’EPS », « 17 h », « 8 € ») ; ramenées aux caractères simples des cas.
+const normaliser = (t) => String(t ?? '').replace(/[’‘]/g, "'").replace(/[\u00a0\u202f]/g, ' ');
 function controles(cas, res, m) {
   const a = [];
-  const texte = texteProduit(cas, res);
+  const texte = normaliser(texteProduit(cas, res));
   if (m.statut !== 200) a.push(`HTTP ${m.statut}${res.error ? ` (${res.error})` : ''}`);
   if (m.statut === 200 && !texte) a.push('réponse vide');
   if (m.fin === 'length') a.push('réponse tronquée (plafond de tokens atteint)');
@@ -140,7 +143,7 @@ function controles(cas, res, m) {
     if (cas.destinataire && res.destinataire !== cas.destinataire) a.push(`destinataire « ${res.destinataire} » au lieu de « ${cas.destinataire} »`);
     if (cas.pointDeVue !== undefined && res.pointDeVue !== cas.pointDeVue) a.push(`point de vue « ${res.pointDeVue} » au lieu de « ${cas.pointDeVue} »`);
     for (const motif of cas.manquesAttendus || []) {
-      if (!new RegExp(motif, 'i').test((res.manques || []).join(' '))) a.push(`manque non signalé : ${motif}`);
+      if (!new RegExp(motif, 'i').test(normaliser((res.manques || []).join(' ')))) a.push(`manque non signalé : ${motif}`);
     }
   }
   for (const motif of cas.attendus || []) if (!new RegExp(motif, 'i').test(texte)) a.push(`attendu absent : ${motif}`);

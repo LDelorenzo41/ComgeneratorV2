@@ -97,11 +97,12 @@ export function resolveAIConfig(
       supportsTemperature: false,
       isResponsesAPI: false,
       reasoning: true,
-      // Raisonnement désactivé, comme pour les appréciations et les synthèses :
-      // au niveau par défaut, une génération longue consommait 2,5 fois plus de
-      // tokens (donc de crédits) et durait 4 fois plus longtemps qu'avec
-      // gpt-4.1-mini (test du 08/11/2026).
-      // À valider au banc d'essai (scripts/banc-communications.mjs).
+      // Raisonnement désactivé, comme pour les appréciations et les synthèses.
+      // Banc d'essai du 19/12/2026 (scripts/banc-communications.mjs, 2 × 15 cas) :
+      // aucune alerte, +4 % de tokens et 2,7 s en moyenne contre 3,8 s pour
+      // gpt-4.1-mini ; le niveau low n'apporte rien de visible et coûte 9 % de plus.
+      // Au niveau par défaut, une génération longue consommait 2,5 fois plus de
+      // tokens, donc de crédits (test du 08/11/2026).
       reasoningEffort: 'none'
     };
   }
