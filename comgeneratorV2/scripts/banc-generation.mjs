@@ -37,6 +37,12 @@
 //   faits attendus et formules interdites (expressions régulières du cas,
 //   « attendus » et « interdits »). Les crédits sont comparés à la fourchette
 //   du cas (« aide »), tirée des estimations de l'aide intégrée.
+// - Scénarios : leur page n'utilise pas le rendu Markdown commun ; les
+//   contrôles de tableaux, diagrammes, graphiques et formules y sont remplacés
+//   par ceux de la page (src/pages/ScenarioPedagogiquePage.tsx) : séances lues
+//   par parseMarkdownTable comparées à nombreSeances (une séance mal formée
+//   disparaît sans message), colonnes vides, notes lues par
+//   extractAdditionalNotes, mises en forme que la page affiche brutes.
 // - Clé OpenAI : variable OPENAI_API_KEY. Dans une session Claude Code cloud,
 //   la clé est injectée par le proxy : lancer avec NODE_USE_ENV_PROXY=1, sans
 //   clé. --simuler-ia remplace l'IA par le contenu d'un fichier, pour vérifier
@@ -269,6 +275,39 @@ function formules(texte) {
   });
 }
 
+// --- Scénarios : fonctions de lecture de la page, extraites telles quelles.
+// La page n'affiche dans les cellules que gras, italique, code et <br>, et
+// dans les notes que les titres ## et ###, les lignes en gras et les puces.
+let lecteurScenario;
+function chargerLecteurScenario() {
+  const page = readFileSync(join(APP, 'src/pages/ScenarioPedagogiquePage.tsx'), 'utf8');
+  const debut = page.indexOf('const parseMarkdownTable = (');
+  const finNotes = "    return '';\n  };";
+  const fin = page.indexOf(finNotes, page.indexOf('const extractAdditionalNotes = (', debut));
+  if (debut < 0 || fin < 0) throw new Error('parseMarkdownTable ou extractAdditionalNotes introuvable dans src/pages/ScenarioPedagogiquePage.tsx');
+  const { code } = esbuild.transformSync(`type SeanceRow = Record<string, string>;\n${page.slice(debut, fin + finNotes.length)}`, { loader: 'ts' });
+  return new Function(`${code}\nreturn { parseMarkdownTable, extractAdditionalNotes };`)();
+}
+function analyserScenario(contenu, alertes, remarques, mesures) {
+  lecteurScenario ??= chargerLecteurScenario();
+  const seances = lecteurScenario.parseMarkdownTable(contenu);
+  mesures.seances = seances.length;
+  if (!seances.length) alertes.push('aucune séance lue par la page : réponse affichée en texte brut');
+  else if (mesures.seancesAttendues && seances.length !== mesures.seancesAttendues) {
+    alertes.push(`${seances.length} séance(s) lue(s) par la page au lieu de ${mesures.seancesAttendues}`);
+  }
+  const incompletes = seances.filter((s) => [s.phaseObjectif, s.obstaclesDiff, s.activitesDispositifs, s.evaluationCriteres].some((c) => !c.trim())).length;
+  if (incompletes) alertes.push(`${incompletes} séance(s) avec une colonne vide`);
+  const debordantes = seances.filter((s) => s.evaluationCriteres.includes(' | ')).length;
+  if (debordantes) remarques.push(`${debordantes} séance(s) à plus de 5 colonnes : le surplus est regroupé dans la dernière`);
+  const notes = lecteurScenario.extractAdditionalNotes(contenu).split('\n').map((l) => l.trim());
+  if (!notes.join('')) alertes.push('notes pédagogiques absentes de la page');
+  if (notes.some((l) => l.startsWith('|'))) remarques.push('tableau dans les notes : affiché en texte brut');
+  if (notes.some((l) => /^(#|#{4,})\s/.test(l))) remarques.push('titre de niveau 1 ou 4 et plus dans les notes : affiché avec ses #');
+  const nbFormules = formules(contenu).length;
+  if (nbFormules) remarques.push(`${nbFormules} formule(s) LaTeX affichée(s) brute(s) : la page des scénarios n'utilise pas KaTeX`);
+}
+
 // --- Contrôles automatiques
 // Typographie française des modèles : apostrophe courbe, espaces insécables,
 // ramenées aux caractères simples des expressions régulières des cas.
@@ -276,7 +315,8 @@ const normaliser = (t) => String(t ?? '').replace(/[’‘]/g, "'").replace(/[\u
 async function analyser(cas, contenu, m, statut, res, duree) {
   const alertes = [];
   const remarques = [];
-  const mesures = { caracteres: contenu.length, tableaux: 0, lignesTableauMax: 0, diagrammes: 0, diagrammesAffichables: 0, graphiques: 0, graphiquesValides: 0, formules: 0, formulesValides: 0 };
+  const mesures = { caracteres: contenu.length, tableaux: 0, lignesTableauMax: 0, diagrammes: 0, diagrammesAffichables: 0, graphiques: 0, graphiquesValides: 0, formules: 0, formulesValides: 0,
+    ...(FONCTION === 'scenario' && { seances: 0, seancesAttendues: Number(cas.entree?.nombreSeances) || 0 }) };
   if (statut !== 200) alertes.push(`HTTP ${statut}${res.error ? ` (${res.error})` : ''}`);
   if (statut === 200 && !contenu) alertes.push('réponse vide');
   if (m.appelsIA.some((a) => a.fin === 'length')) alertes.push('réponse tronquée (plafond de tokens atteint)');
@@ -286,6 +326,16 @@ async function analyser(cas, contenu, m, statut, res, duree) {
   if (!contenu) return { alertes, remarques, mesures };
 
   if (/^\s*```/.test(contenu) && !/^\s*```(mermaid|chart)/.test(contenu)) alertes.push('réponse enveloppée dans un bloc de code');
+  if (FONCTION === 'scenario') analyserScenario(contenu, alertes, remarques, mesures);
+  else await analyserRendu(cas, contenu, alertes, remarques, mesures);
+  const texte = normaliser(contenu);
+  for (const motif of cas.attendus || []) if (!new RegExp(motif, 'i').test(texte)) alertes.push(`attendu absent : ${motif}`);
+  for (const motif of cas.interdits || []) if (new RegExp(motif, 'i').test(texte)) alertes.push(`interdit présent : ${motif}`);
+  return { alertes, remarques, mesures };
+}
+
+// Rendu Markdown commun (supports d'exercices, séances)
+async function analyserRendu(cas, contenu, alertes, remarques, mesures) {
   for (const t of tableaux(contenu)) {
     mesures.tableaux++;
     mesures.lignesTableauMax = Math.max(mesures.lignesTableauMax, t.lignes);
@@ -318,13 +368,11 @@ async function analyser(cas, contenu, m, statut, res, duree) {
     if (f.valide) mesures.formulesValides++;
     else alertes.push(`formule refusée par KaTeX : ${f.expr.slice(0, 60)}`);
   }
+  // L'export PDF des séances (jsPDF, texte seul) écrit les formules telles quelles
+  if (FONCTION === 'lessons' && mesures.formules) remarques.push(`${mesures.formules} formule(s) LaTeX : affichées à l'écran, brutes dans l'export PDF`);
   if (/!\[[^\]]*\]\(\s*(https?:)?\/\//.test(contenu) || /<img[^>]+src=["']?(https?:)?\/\//i.test(contenu)) {
     alertes.push("image externe (ne s'affichera pas)");
   }
-  const texte = normaliser(contenu);
-  for (const motif of cas.attendus || []) if (!new RegExp(motif, 'i').test(texte)) alertes.push(`attendu absent : ${motif}`);
-  for (const motif of cas.interdits || []) if (new RegExp(motif, 'i').test(texte)) alertes.push(`interdit présent : ${motif}`);
-  return { alertes, remarques, mesures };
 }
 
 // --- Paramètres réellement envoyés à l'IA, en abrégé
@@ -404,6 +452,9 @@ resultats.sort((a, b) => rang(a) - rang(b));
 const tokensDe = (r) => r.appelsIA.reduce((s, a) => s + (a.usage?.total_tokens ?? 0), 0);
 const raisonnementDe = (r) => r.appelsIA.reduce((s, a) => s + (a.usage?.completion_tokens_details?.reasoning_tokens ?? 0), 0);
 const horsAide = (cas, r) => cas.aide && typeof r.credits === 'number' && (r.credits < cas.aide[0] || r.credits > cas.aide[1]);
+const resume = (me) => (FONCTION === 'scenario'
+  ? `${me.caracteres} caractères, ${me.seances}/${me.seancesAttendues} séances lues par la page`
+  : `${me.caracteres} caractères, ${me.tableaux} tableau(x), ${me.diagrammes} diagramme(s), ${me.graphiques} graphique(s), ${me.formules} formule(s)`);
 const lignes = [`# Banc d'essai ${FONCTION} — ${new Date().toISOString().slice(0, 16)}`, '',
   `Variantes : ${variantes.map((v) => v.label).join(' · ')}. Essais par variante : ${ESSAIS}.${SIMULATION !== null ? ' **IA simulée** (--simuler-ia).' : ''}`, ''];
 CAS.forEach((cas, i) => {
@@ -417,7 +468,7 @@ CAS.forEach((cas, i) => {
     const me = r.mesures;
     const tokens = tokensDe(r);
     const raisonnement = raisonnementDe(r);
-    lignes.push(`**${r.variante}**${ESSAIS > 1 ? ` (essai ${r.essai})` : ''} — HTTP ${r.statut}, ${r.duree.toFixed(1)} s, ${tokens || '?'} tokens${raisonnement ? ` (dont ${raisonnement} de raisonnement)` : ''}, ${r.credits ?? '?'} crédits${horsAide(cas, r) ? " (hors fourchette de l'aide)" : ''}${ia ? `, ${ia.modele} [${ia.parametres}]` : ''} — ${me.caracteres} caractères, ${me.tableaux} tableau(x), ${me.diagrammes} diagramme(s), ${me.graphiques} graphique(s), ${me.formules} formule(s) — réponse complète : ${r.fichier}`, '');
+    lignes.push(`**${r.variante}**${ESSAIS > 1 ? ` (essai ${r.essai})` : ''} — HTTP ${r.statut}, ${r.duree.toFixed(1)} s, ${tokens || '?'} tokens${raisonnement ? ` (dont ${raisonnement} de raisonnement)` : ''}, ${r.credits ?? '?'} crédits${horsAide(cas, r) ? " (hors fourchette de l'aide)" : ''}${ia ? `, ${ia.modele} [${ia.parametres}]` : ''} — ${resume(r.mesures)} — réponse complète : ${r.fichier}`, '');
     if (r.alertes.length) lignes.push(...r.alertes.map((a) => `- ⚠️ ${a}`), '');
     if (r.remarques.length) lignes.push(...r.remarques.map((a) => `- ${a}`), '');
     for (const a of r.appelsIA.filter((x) => x.erreur)) lignes.push(`Erreur renvoyée par l'IA : \`${a.erreur.replace(/`/g, "'").replace(/\s+/g, ' ')}\``, '');
@@ -425,15 +476,23 @@ CAS.forEach((cas, i) => {
 });
 const moyenne = (liste) => (liste.length ? Math.round(liste.reduce((s, x) => s + x, 0) / liste.length) : '—');
 const fraction = (rs, total, ok) => `${rs.reduce((s, r) => s + r.mesures[ok], 0)}/${rs.reduce((s, r) => s + r.mesures[total], 0)}`;
+const colonnes = FONCTION === 'scenario'
+  ? [['Séances lues par la page', (rs) => fraction(rs, 'seancesAttendues', 'seances')]]
+  : [
+    ['Tableaux', (rs) => rs.reduce((s, r) => s + r.mesures.tableaux, 0)],
+    ['Diagrammes affichables', (rs) => fraction(rs, 'diagrammes', 'diagrammesAffichables')],
+    ['Graphiques valides', (rs) => fraction(rs, 'graphiques', 'graphiquesValides')],
+    ['Formules valides', (rs) => fraction(rs, 'formules', 'formulesValides')],
+  ];
 lignes.push('## Bilan', '',
-  "| Variante | Réponses | Avec alerte | Tronquées | Durée moyenne | Durée max | Tokens moyens | Crédits moyens | Hors fourchette de l'aide | Caractères moyens | Tableaux | Diagrammes affichables | Graphiques valides | Formules valides |",
-  '|---|---|---|---|---|---|---|---|---|---|---|---|---|---|');
+  `| Variante | Réponses | Avec alerte | Tronquées | Durée moyenne | Durée max | Tokens moyens | Crédits moyens | Hors fourchette de l'aide | Caractères moyens | ${colonnes.map(([titre]) => titre).join(' | ')} |`,
+  `|${'---|'.repeat(10 + colonnes.length)}`);
 for (const v of variantes) {
   const rs = resultats.filter((r) => r.variante === v.label);
   if (!rs.length) continue;
   const ok = rs.filter((r) => r.statut === 200 && r.contenu);
   const casDe = (r) => CAS[r.numero - 1];
-  lignes.push(`| ${v.label} | ${ok.length}/${rs.length} | ${rs.filter((r) => r.alertes.length).length} | ${rs.filter((r) => r.appelsIA.some((a) => a.fin === 'length')).length} | ${(rs.reduce((s, r) => s + r.duree, 0) / rs.length).toFixed(1)} s | ${Math.max(...rs.map((r) => r.duree)).toFixed(1)} s | ${moyenne(ok.map(tokensDe).filter(Boolean))} | ${moyenne(rs.map((r) => r.credits).filter((c) => typeof c === 'number'))} | ${rs.filter((r) => horsAide(casDe(r), r)).length} | ${moyenne(ok.map((r) => r.mesures.caracteres))} | ${rs.reduce((s, r) => s + r.mesures.tableaux, 0)} | ${fraction(rs, 'diagrammes', 'diagrammesAffichables')} | ${fraction(rs, 'graphiques', 'graphiquesValides')} | ${fraction(rs, 'formules', 'formulesValides')} |`);
+  lignes.push(`| ${v.label} | ${ok.length}/${rs.length} | ${rs.filter((r) => r.alertes.length).length} | ${rs.filter((r) => r.appelsIA.some((a) => a.fin === 'length')).length} | ${(rs.reduce((s, r) => s + r.duree, 0) / rs.length).toFixed(1)} s | ${Math.max(...rs.map((r) => r.duree)).toFixed(1)} s | ${moyenne(ok.map(tokensDe).filter(Boolean))} | ${moyenne(rs.map((r) => r.credits).filter((c) => typeof c === 'number'))} | ${rs.filter((r) => horsAide(casDe(r), r)).length} | ${moyenne(ok.map((r) => r.mesures.caracteres))} | ${colonnes.map(([, valeur]) => valeur(rs)).join(' | ')} |`);
 }
 writeFileSync(join(DOSSIER, 'rapport.md'), `${lignes.join('\n')}\n`, 'utf8');
 writeFileSync(join(DOSSIER, 'resultats.json'), JSON.stringify({ fonction: FONCTION, date: new Date().toISOString(), reference: refCourte, variantes: variantes.map((v) => v.label), cas: CAS, resultats }, null, 1), 'utf8');
