@@ -1,0 +1,177 @@
+[
+  {
+    "titre": "EPS 4e, badminton, fiche élève : jeu de placement (diagramme attendu)",
+    "entree": {
+      "subject": "EPS",
+      "level": "4ème",
+      "supportType": "fiche_eleve",
+      "phaseContent": "### 💪 **Phase 2 : Apprentissage moteur** — 27 min\n> **Modalité :** Opposition en simple, terrains réduits\n\n#### Situation d'apprentissage 1 : Le volant qui fuit\n**But pour l'élève :** marquer en envoyant le volant loin de l'adversaire, sur les côtés ou au fond.\n\n**Consignes organisationnelles :**\n- Groupes de 3 élèves : 2 joueurs, 1 observateur\n- Disposition : demi-terrain en largeur, 2 matchs par terrain\n- Rotation toutes les 4 min au coup de sifflet\n- Rôles : joueur A, joueur B, observateur qui note les points gagnés « sur placement »\n\n**Consignes de réussite :**\n- **Pour réussir, tu dois :** regarder où est ton adversaire avant de frapper\n- **Critère technique :** frappe haute, volant envoyé dans la zone opposée à l'adversaire\n- **Tu as réussi si :** tu gagnes au moins 3 points sur 10 parce que l'adversaire ne touche pas le volant\n- **Erreur fréquente à éviter :** renvoyer le volant au centre, sur l'adversaire\n\n**Variables didactiques :**\n| Pour simplifier | Pour complexifier |\n|-----------------|-------------------|\n| Service à la main | Service réglementaire |\n| Zones cibles matérialisées par des plots | Point double si gagné au fond |",
+      "fullLessonContext": "# Badminton : construire le point en jouant sur l'espace — 4ème\n## 🎯 Objectifs et ancrage institutionnel\n### Objectif d'apprentissage principal\nRompre l'échange en déplaçant l'adversaire (avant/arrière, droite/gauche).\n### Ancrage dans les programmes officiels\nChamp d'apprentissage 4 : conduire et maîtriser un affrontement individuel pour gagner.\n## ⏰ Déroulé détaillé de la séance\n### 🔥 **Phase 1 : Échauffement** — 12 min\nMontée en température, échanges coopératifs en dégagé.\n### 💪 **Phase 2 : Apprentissage moteur** — 27 min\nLe volant qui fuit (jeu de placement).\n### 🎯 **Phase 3 : Situation complexe / Match** — 11 min\nMatchs à thème : point double si gagné par placement.\n### 🧘 **Phase 4 : Retour au calme et bilan** — 8 min"
+    },
+    "attendus": [
+      "```mermaid"
+    ],
+    "aide": [
+      1000,
+      1000
+    ]
+  },
+  {
+    "titre": "Maths 1re spé, exercices : variations d'une fonction de degré 3",
+    "entree": {
+      "subject": "Mathématiques",
+      "level": "Première spécialité",
+      "supportType": "exercices",
+      "phaseContent": "### 📝 **Phase 4 : Entraînement / Application** — 20 min\n\n#### Consignes organisationnelles\n- Travail individuel, puis comparaison en binôme\n- Calculatrice autorisée pour vérifier les tableaux de valeurs\n\n#### Exercices proposés\n- Calculer la dérivée de fonctions polynômes de degré 3\n- Étudier le signe de f'(x) (trinôme) et dresser le tableau de variations\n- Déterminer les extremums locaux et vérifier sur la courbe\n\n**Critère de réussite :** le tableau de variations est cohérent avec le signe de la dérivée.",
+      "fullLessonContext": "# Dérivation et sens de variation — Première spécialité\n## 🎯 Objectifs et ancrage institutionnel\n### Objectif d'apprentissage principal\nUtiliser le signe de la dérivée pour étudier les variations d'une fonction polynôme.\n### Prérequis nécessaires\nDérivées usuelles, signe d'un trinôme du second degré.\n## ⏰ Déroulé détaillé de la séance\n### 🚀 **Phase 1 : Entrée dans l'activité** — 10 min\nConjecture graphique des variations de f(x) = x³ − 3x + 1.\n### 🔍 **Phase 2 : Recherche / Investigation** — 15 min\nLien entre pente des tangentes et sens de variation.\n### 🏗️ **Phase 3 : Mise en commun / Structuration** — 10 min\nThéorème : f' > 0 sur un intervalle ⇒ f strictement croissante.\n### 📝 **Phase 4 : Entraînement / Application** — 20 min\n### ✅ **Phase 5 : Bilan et clôture** — 5 min"
+    },
+    "attendus": [
+      "Correction|Corrigé|Réponses|Solutions"
+    ],
+    "aide": [
+      1000,
+      1000
+    ]
+  },
+  {
+    "titre": "Français 5e, texte à trous : accord du participe passé",
+    "entree": {
+      "subject": "Français",
+      "level": "5ème",
+      "supportType": "texte_a_trous",
+      "phaseContent": "### 📝 **Phase 4 : Entraînement / Application** — 15 min\n\n#### Consignes organisationnelles\n- Travail individuel, correction collective au tableau\n\n#### Exercices proposés\n- Repérer l'auxiliaire (être ou avoir) avant d'accorder\n- Accorder le participe passé employé avec être avec le sujet\n- Avec avoir : pas d'accord avec le sujet ; accord avec le COD seulement s'il est placé avant le verbe",
+      "fullLessonContext": "# L'accord du participe passé — 5ème\n## 🎯 Objectifs et ancrage institutionnel\n### Objectif d'apprentissage principal\nAccorder correctement le participe passé employé avec être et avec avoir.\n## ⏰ Déroulé détaillé de la séance\n### 🚀 **Phase 1 : Entrée dans l'activité** — 10 min\nDictée flash de 3 phrases, observation des terminaisons.\n### 🔍 **Phase 2 : Recherche / Investigation** — 15 min\nClasser des phrases selon l'auxiliaire et l'accord.\n### 🏗️ **Phase 3 : Mise en commun / Structuration** — 10 min\nConstruction de la règle et de la méthode en trois questions.\n### 📝 **Phase 4 : Entraînement / Application** — 15 min\n### ✅ **Phase 5 : Bilan et clôture** — 5 min"
+    },
+    "attendus": [
+      "Correction|Corrigé|Réponses|Solutions"
+    ],
+    "interdits": [
+      "```mermaid",
+      "```chart"
+    ],
+    "aide": [
+      1000,
+      1000
+    ]
+  },
+  {
+    "titre": "Anglais 6e, vocabulaire : breakfast and meals",
+    "entree": {
+      "subject": "Anglais",
+      "level": "6ème",
+      "supportType": "vocabulaire",
+      "phaseContent": "### 🔍 **Phase 2 : Recherche / Investigation** — 15 min\n\n#### Consignes organisationnelles\n- Binômes, fiche de mots à compléter\n\n#### Tâche proposée\n- Écouter un court dialogue au petit-déjeuner (« What do you have for breakfast? »)\n- Relever les aliments et les boissons entendus\n- Classer les mots : food / drinks ; I like / I don't like",
+      "fullLessonContext": "# Food and meals: what do you have for breakfast? — 6ème\n## 🎯 Objectifs et ancrage institutionnel\n### Objectif d'apprentissage principal\nNommer les aliments du petit-déjeuner et exprimer ses goûts (I like / I don't like).\n## ⏰ Déroulé détaillé de la séance\n### 🚀 **Phase 1 : Entrée dans l'activité** — 8 min\nFlashcards : breakfast items.\n### 🔍 **Phase 2 : Recherche / Investigation** — 15 min\n### 🏗️ **Phase 3 : Mise en commun / Structuration** — 10 min\n### 📝 **Phase 4 : Entraînement / Application** — 15 min\nPair work : « Do you like…? Yes, I do / No, I don't »."
+    },
+    "interdits": [
+      "```mermaid",
+      "```chart"
+    ],
+    "aide": [
+      1000,
+      1000
+    ]
+  },
+  {
+    "titre": "SVT 3e, QCM : chromosomes, gènes et allèles",
+    "entree": {
+      "subject": "SVT",
+      "level": "3ème",
+      "supportType": "qcm",
+      "phaseContent": "### ✅ **Phase 5 : Bilan et clôture** — 10 min\n\n#### Déroulement\n- Vérifier les acquis de la séance sur le support de l'information génétique\n- Notions : chromosome, gène, allèle, caryotype, 23 paires chez l'être humain\n- Correction immédiate et explication des erreurs fréquentes (confusion gène / allèle)",
+      "fullLessonContext": "# Le support de l'information génétique — 3ème\n## 🎯 Objectifs et ancrage institutionnel\n### Objectif d'apprentissage principal\nRelier caractères, gènes, allèles et chromosomes.\n## ⏰ Déroulé détaillé de la séance\n### 🚀 **Phase 1 : Entrée dans l'activité** — 10 min\nPourquoi les enfants ressemblent-ils à leurs parents sans être identiques ?\n### 🔍 **Phase 2 : Recherche / Investigation** — 20 min\nObservation d'un caryotype humain.\n### 🏗️ **Phase 3 : Mise en commun / Structuration** — 15 min\n### ✅ **Phase 5 : Bilan et clôture** — 10 min"
+    },
+    "attendus": [
+      "Correction|Corrigé|Réponses|Solutions"
+    ],
+    "aide": [
+      1000,
+      1000
+    ]
+  },
+  {
+    "titre": "Histoire 4e, contexte : un cahier de doléances de 1789",
+    "entree": {
+      "subject": "Histoire-Géographie",
+      "level": "4ème",
+      "supportType": "contexte",
+      "phaseContent": "### 🔍 **Phase 2 : Recherche / Investigation** — 20 min\n\n#### Consignes organisationnelles\n- Groupes de 3, un document par groupe\n\n#### Tâche proposée\n- Lire un extrait de cahier de doléances d'une paroisse rurale (printemps 1789)\n- Relever les plaintes des paysans : impôts, droits seigneuriaux, dîme\n- Identifier à qui elles s'adressent et ce qu'elles demandent au roi",
+      "fullLessonContext": "# 1789 : la crise de la monarchie absolue — 4ème\n## 🎯 Objectifs et ancrage institutionnel\n### Objectif d'apprentissage principal\nComprendre les attentes des Français à la veille de la Révolution.\n## ⏰ Déroulé détaillé de la séance\n### 🚀 **Phase 1 : Entrée dans l'activité** — 10 min\nCaricature « Il faut espérer qu'eu jeu là finira bientôt ».\n### 🔍 **Phase 2 : Recherche / Investigation** — 20 min\n### 🏗️ **Phase 3 : Mise en commun / Structuration** — 15 min\nDes États généraux à l'Assemblée nationale."
+    },
+    "attendus": [
+      "1789",
+      "doléances"
+    ],
+    "aide": [
+      1000,
+      1000
+    ]
+  },
+  {
+    "titre": "Physique-chimie 4e, au choix de l'IA : loi d'Ohm, mesures",
+    "entree": {
+      "subject": "Physique-Chimie",
+      "level": "4ème",
+      "supportType": "auto",
+      "phaseContent": "### 🔍 **Phase 2 : Recherche / Investigation** — 25 min\n\n#### Consignes organisationnelles\n- Binômes, un circuit par binôme : générateur réglable, résistance, ampèremètre, voltmètre\n\n#### Tâche proposée\n- Mesurer l'intensité I traversant la résistance pour 5 tensions U (de 0 à 6 V)\n- Consigner les mesures dans un tableau\n- Tracer U en fonction de I et conclure sur la relation entre U et I",
+      "fullLessonContext": "# La loi d'Ohm — 4ème\n## 🎯 Objectifs et ancrage institutionnel\n### Objectif d'apprentissage principal\nÉtablir expérimentalement la relation U = R × I.\n## ⏰ Déroulé détaillé de la séance\n### 🚀 **Phase 1 : Entrée dans l'activité** — 10 min\nDeux résistances, une même pile : laquelle laisse passer le plus de courant ?\n### 🔍 **Phase 2 : Recherche / Investigation** — 25 min\n### 🏗️ **Phase 3 : Mise en commun / Structuration** — 10 min\nÉnoncé de la loi d'Ohm."
+    },
+    "aide": [
+      1000,
+      1000
+    ]
+  },
+  {
+    "titre": "EPS 6e, demi-fond, grille d'observation : régularité de l'allure",
+    "entree": {
+      "subject": "EPS",
+      "level": "6ème",
+      "supportType": "grille",
+      "phaseContent": "### 🎯 **Phase 3 : Situation complexe / Match** — 12 min\n> **Modalité :** Course en binôme coureur / observateur\n\n#### Situation : Le contrat d'allure\n**But pour l'élève :** courir 6 minutes en respectant l'allure choisie (en nombre de plots par tour de 30 s).\n\n**Consignes organisationnelles :**\n- Binômes : un coureur, un observateur\n- Piste balisée de plots tous les 10 m, signal sonore toutes les 30 s\n- Inversion des rôles après 6 minutes\n\n**Consignes de réussite :**\n- **Tu as réussi si :** tu es au plot prévu à chaque signal, à un plot près\n- **Erreur fréquente à éviter :** partir trop vite puis marcher",
+      "fullLessonContext": "# Demi-fond : courir longtemps à allure régulière — 6ème\n## 🎯 Objectifs et ancrage institutionnel\n### Objectif d'apprentissage principal\nConstruire une allure régulière en s'appuyant sur des repères extérieurs.\n### Ancrage dans les programmes officiels\nChamp d'apprentissage 1 : produire une performance optimale, mesurable à une échéance donnée.\n## ⏰ Déroulé détaillé de la séance\n### 🔥 **Phase 1 : Échauffement** — 12 min\n### 💪 **Phase 2 : Apprentissage moteur** — 22 min\nCourir au signal : 3 x 3 min, allures imposées.\n### 🎯 **Phase 3 : Situation complexe / Match** — 12 min\n### 🧘 **Phase 4 : Retour au calme et bilan** — 8 min"
+    },
+    "attendus": [
+      "\\| *:?-{3,}"
+    ],
+    "aide": [
+      1000,
+      1000
+    ]
+  },
+  {
+    "titre": "Français 6e, dictée préparée : imparfait et passé simple dans le conte",
+    "entree": {
+      "subject": "Français",
+      "level": "6ème",
+      "supportType": "dictee",
+      "phaseContent": "### 📝 **Phase 4 : Entraînement / Application** — 20 min\n\n#### Consignes organisationnelles\n- Dictée préparée : lecture du texte, repérage des difficultés, puis dictée\n\n#### Exercices proposés\n- Repérer les verbes à l'imparfait (actions longues, décor) et au passé simple (actions brèves, péripéties)\n- Mémoriser les terminaisons du passé simple des verbes du 1er groupe à la 3e personne",
+      "fullLessonContext": "# Le conte merveilleux : raconter au passé — 6ème\n## 🎯 Objectifs et ancrage institutionnel\n### Objectif d'apprentissage principal\nEmployer l'imparfait et le passé simple dans un récit.\n## ⏰ Déroulé détaillé de la séance\n### 🚀 **Phase 1 : Entrée dans l'activité** — 10 min\nLecture d'un début de conte.\n### 🔍 **Phase 2 : Recherche / Investigation** — 15 min\nClasser les verbes du texte selon leur temps.\n### 📝 **Phase 4 : Entraînement / Application** — 20 min"
+    },
+    "interdits": [
+      "```mermaid",
+      "```chart"
+    ],
+    "aide": [
+      1000,
+      1000
+    ]
+  },
+  {
+    "titre": "Maths 3e, au choix de l'IA : théorème de Pythagore",
+    "entree": {
+      "subject": "Mathématiques",
+      "level": "3ème",
+      "supportType": "auto",
+      "phaseContent": "### 📝 **Phase 4 : Entraînement / Application** — 20 min\n\n#### Consignes organisationnelles\n- Travail individuel, aide entre pairs autorisée en fin de phase\n\n#### Exercices proposés\n- Calculer la longueur de l'hypoténuse d'un triangle rectangle\n- Calculer la longueur d'un côté de l'angle droit\n- Rédiger le calcul : « Dans le triangle ABC rectangle en A, d'après le théorème de Pythagore… »",
+      "fullLessonContext": "# Le théorème de Pythagore : calculer une longueur — 3ème\n## 🎯 Objectifs et ancrage institutionnel\n### Objectif d'apprentissage principal\nCalculer une longueur dans un triangle rectangle et rédiger la démarche.\n## ⏰ Déroulé détaillé de la séance\n### 🚀 **Phase 1 : Entrée dans l'activité** — 10 min\nUne échelle de 5 m contre un mur : à quelle hauteur arrive-t-elle ?\n### 🏗️ **Phase 3 : Mise en commun / Structuration** — 10 min\nÉnoncé du théorème et modèle de rédaction.\n### 📝 **Phase 4 : Entraînement / Application** — 20 min"
+    },
+    "attendus": [
+      "Correction|Corrigé|Réponses|Solutions",
+      "hypoténuse"
+    ],
+    "aide": [
+      1000,
+      1000
+    ]
+  }
+]

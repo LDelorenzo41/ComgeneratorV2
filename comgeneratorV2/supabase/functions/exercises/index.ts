@@ -13,12 +13,35 @@ const RATE_LIMIT_PER_MINUTE = 10;
 // Forfait appliqué à chaque support généré, quelle que soit sa longueur
 const EXERCISE_COST = 1000;
 
+// Modèle par défaut des supports : GPT-6 Luna (gpt-4.1-mini est retiré par
+// OpenAI le 14/01/2027), validé au banc d'essai le 19/12/2026
+// (scripts/banc-generation.mjs --fonction exercises).
+// Retour arrière possible jusqu'au 13/01/2027 : passer à false, redéployer.
+const DEFAUT_LUNA = true;
+
 // =====================================================
 // CONFIGURATION DES MODÈLES IA
 // =====================================================
 
-function resolveAIConfig(aiModel: string | undefined, openaiKey: string, mistralKey: string | undefined) {
+// Particularités de chaque modèle, déclarées dans sa configuration : le code
+// ne compare jamais aiConfig.model à un nom.
+interface AIConfig {
+  endpoint: string;
+  headers: Record<string, string>;
+  model: string;
+  isResponsesAPI: boolean;
+  tokenParamName?: string;
+  supportsTemperature?: boolean;
+  reasoning?: boolean;
+  reasoningEffort?: string;
+  // Consignes de format Markdown renforcées (modèles sujets à des artefacts)
+  reinforceMarkdown?: boolean;
+}
+
+function resolveAIConfig(aiModel: string | undefined, openaiKey: string, mistralKey: string | undefined): AIConfig {
+  // Modèle par défaut : GPT-6 Luna (DEFAUT_LUNA), sinon gpt-4.1-mini (comportement historique)
   if (!aiModel || aiModel === 'default') {
+    if (DEFAUT_LUNA) return resolveAIConfig('gpt-6-luna', openaiKey, mistralKey);
     return {
       endpoint: 'https://api.openai.com/v1/chat/completions',
       headers: {
@@ -40,11 +63,12 @@ function resolveAIConfig(aiModel: string | undefined, openaiKey: string, mistral
       model: 'gpt-5-mini',
       isResponsesAPI: true,
       reasoning: true,
+      reinforceMarkdown: true,
     };
   }
 
   // GPT-6 Luna : remplaçant officiel de gpt-4o-mini et gpt-4.1-mini, retirés par
-  // OpenAI le 14/01/2027. Proposé en option avant d'en faire le modèle par défaut.
+  // OpenAI le 14/01/2027. Modèle par défaut des supports (DEFAUT_LUNA).
   // Testé le 08/11/2026 (scripts/tester-modele.mjs) : Chat Completions, max_tokens
   // refusé au profit de max_completion_tokens, temperature non envoyée, une partie
   // du plafond consommée par le raisonnement (d'où reasoning: true).
@@ -59,7 +83,12 @@ function resolveAIConfig(aiModel: string | undefined, openaiKey: string, mistral
       tokenParamName: 'max_completion_tokens',
       supportsTemperature: false,
       isResponsesAPI: false,
-      reasoning: true
+      reasoning: true,
+      // Raisonnement désactivé (banc d'essai du 19/12/2026, 10 cas) : supports
+      // exacts (calculs, grammaire), 10 s en moyenne contre 12 s pour
+      // gpt-4.1-mini ; le niveau « low » n'apportait rien de visible.
+      reasoningEffort: 'none',
+      reinforceMarkdown: true,
     };
   }
 
@@ -75,10 +104,12 @@ function resolveAIConfig(aiModel: string | undefined, openaiKey: string, mistral
       },
       model: 'mistral-medium-latest',
       isResponsesAPI: false,
+      reinforceMarkdown: true,
     };
   }
 
-  // Fallback
+  // Fallback : modèle par défaut si choix non reconnu
+  if (DEFAUT_LUNA) return resolveAIConfig('gpt-6-luna', openaiKey, mistralKey);
   return {
     endpoint: 'https://api.openai.com/v1/chat/completions',
     headers: {
@@ -334,7 +365,8 @@ const exercisesHandler = async (req: Request): Promise<Response> => {
       : data.fullLessonContext;
 
     // Instructions markdown renforcées pour les modèles sujets à des artefacts
-    const markdownRules = aiConfig.model !== 'gpt-4.1-mini'
+    // (tous sauf gpt-4.1-mini : propriété reinforceMarkdown de leur configuration)
+    const markdownRules = aiConfig.reinforceMarkdown
       ? `
 FORMAT MARKDOWN OBLIGATOIRE :
 - Utilise exclusivement du Markdown standard, PAS de HTML
@@ -474,8 +506,8 @@ Génère maintenant le support, prêt à être imprimé et distribué aux élèv
       };
     } else {
       // gpt-4.1-mini et GPT-6 Luna. Paramètres lus dans la configuration : Luna
-      // refuse max_tokens et reçoit un plafond plus haut pour son raisonnement ;
-      // corps inchangé pour gpt-4.1-mini.
+      // refuse max_tokens, reçoit un plafond plus haut pour son raisonnement et
+      // le niveau de raisonnement choisi ; corps inchangé pour gpt-4.1-mini.
       requestBody = {
         model: aiConfig.model,
         messages: [
@@ -483,7 +515,8 @@ Génère maintenant le support, prêt à être imprimé et distribué aux élèv
           { role: 'user', content: userPrompt }
         ],
         ...(aiConfig.supportsTemperature !== false && { temperature: 0.7 }),
-        [aiConfig.tokenParamName ?? 'max_tokens']: aiConfig.reasoning ? 6000 : 4000
+        [aiConfig.tokenParamName ?? 'max_tokens']: aiConfig.reasoning ? 6000 : 4000,
+        ...(aiConfig.reasoningEffort && { reasoning_effort: aiConfig.reasoningEffort })
       };
     }
 
