@@ -75,9 +75,28 @@ const CONFIG = {
 // CONFIGURATION DES MODÈLES IA
 // =====================================================
 
-function resolveAIConfig(aiModel: string | undefined, openaiKey: string, mistralKey: string | undefined) {
-  // Modèle par défaut : gpt-4.1-mini (comportement actuel inchangé)
+// Modèle par défaut des scénarios : GPT-6 Luna (gpt-4.1-mini est retiré par
+// OpenAI le 14/01/2027), validé au banc d'essai le 19/12/2026
+// (scripts/banc-generation.mjs --fonction scenario).
+// Retour arrière possible jusqu'au 13/01/2027 : passer à false, redéployer.
+const DEFAUT_LUNA = true;
+
+interface AIConfig {
+  endpoint: string;
+  headers: Record<string, string>;
+  model: string;
+  tokenParamName: string;
+  supportsTemperature: boolean;
+  isResponsesAPI: boolean;
+  reasoning?: boolean;
+  reasoningEffort?: string;
+  plainTextTable?: boolean;
+}
+
+function resolveAIConfig(aiModel: string | undefined, openaiKey: string, mistralKey: string | undefined): AIConfig {
+  // Modèle par défaut : GPT-6 Luna (DEFAUT_LUNA), sinon gpt-4.1-mini (comportement historique)
   if (!aiModel || aiModel === 'default') {
+    if (DEFAUT_LUNA) return resolveAIConfig('gpt-6-luna', openaiKey, mistralKey);
     return {
       endpoint: 'https://api.openai.com/v1/chat/completions',
       headers: {
@@ -108,7 +127,7 @@ function resolveAIConfig(aiModel: string | undefined, openaiKey: string, mistral
   }
 
   // GPT-6 Luna : remplaçant officiel de gpt-4o-mini et gpt-4.1-mini, retirés par
-  // OpenAI le 14/01/2027. Proposé en option avant d'en faire le modèle par défaut.
+  // OpenAI le 14/01/2027. Modèle par défaut des scénarios (DEFAUT_LUNA).
   // Testé le 08/11/2026 (scripts/tester-modele.mjs) : Chat Completions, max_tokens
   // refusé au profit de max_completion_tokens, temperature non envoyée, une partie
   // du plafond consommée par le raisonnement (d'où reasoning: true).
@@ -123,7 +142,14 @@ function resolveAIConfig(aiModel: string | undefined, openaiKey: string, mistral
       tokenParamName: 'max_completion_tokens',
       supportsTemperature: false,
       isResponsesAPI: false,
-      reasoning: true
+      reasoning: true,
+      // Raisonnement « low » (banc d'essai du 19/12/2026) : sans raisonnement,
+      // 13 lignes de tableau sur 65 avaient des parenthèses déséquilibrées
+      // (« 1) », « a) ») et un scénario sur 8 perdait toutes ses séances
+      // à l'affichage ; 1 ligne sur 65 en « low », sans perte.
+      reasoningEffort: 'low',
+      // Consignes d'écriture du tableau et des notes (voir formatInstruction)
+      plainTextTable: true
     };
   }
 
@@ -147,6 +173,7 @@ function resolveAIConfig(aiModel: string | undefined, openaiKey: string, mistral
 
   // Fallback : modèle par défaut si choix non reconnu
   console.warn(`[scenario] Modèle non reconnu: ${aiModel}, utilisation du modèle par défaut`);
+  if (DEFAUT_LUNA) return resolveAIConfig('gpt-6-luna', openaiKey, mistralKey);
   return {
     endpoint: 'https://api.openai.com/v1/chat/completions',
     headers: {
@@ -968,10 +995,11 @@ Génère maintenant le scénario pédagogique en t'appuyant OBLIGATOIREMENT sur 
 Génère maintenant le scénario pédagogique complet :`}`;
 
     // ========================================================================
-    // APPEL API IA (GPT-4.1-mini / GPT-5 mini / Mistral Medium)
+    // APPEL API IA (GPT-6 Luna / GPT-4.1-mini / GPT-5 mini / Mistral Medium)
     // ========================================================================
 
-    // Instructions strictes sur le format de sortie (pour modèles non-default)
+    // Instructions strictes sur le format de sortie (Mistral, GPT-5 mini,
+    // GPT-6 Luna ; aucune pour gpt-4.1-mini)
     let formatInstruction = '';
 
     if (aiConfig.model === 'mistral-medium-latest') {
@@ -991,6 +1019,15 @@ Génère maintenant le scénario pédagogique complet :`}`;
    - Les liens interdisciplinaires possibles
    - Ce qui doit rester chez les élèves après la séquence
    - Les rituels de réactivation recommandés`;
+    } else if (aiConfig.plainTextTable) {
+      // GPT-6 Luna : la page lit le tableau en suivant les parenthèses
+      // (parseMarkdownTable de ScenarioPedagogiquePage.tsx) et n'affiche pas
+      // les formules LaTeX, que Luna écrit sans consigne contraire. Le rappel
+      // des notes, placé en fin de consigne, évite qu'elles soient omises.
+      formatInstruction = `\n\n⚠️ ÉCRITURE DU TABLEAU ET DES NOTES :
+1. Pour énumérer dans une cellule, écris « 1. », « 2. » ou des tirets, jamais « 1) » ni « a) » : une parenthèse fermante sans parenthèse ouvrante casse la lecture du tableau.
+2. Écris fractions et formules en texte simple (3/4, v = d / t), sans notation LaTeX : elles ne sont pas mises en forme à l'affichage.
+3. Après le tableau, termine par la section « **Notes pédagogiques** » demandée : elle est obligatoire.`;
     } else if (aiConfig.isResponsesAPI) {
       formatInstruction = `\n\n⚠️ INSTRUCTIONS STRICTES POUR LE FORMAT DE SORTIE :
 1. N'enveloppe JAMAIS ta réponse dans des blocs de code (\`\`\`markdown ou \`\`\`). Écris directement le contenu.
@@ -1031,16 +1068,19 @@ Génère maintenant le scénario pédagogique complet :`}`;
       };
     } else {
       // Default (gpt-4.1-mini) et GPT-6 Luna : séparation system/user pour meilleur suivi du contexte RAG.
-      // Paramètres lus dans la configuration : Luna refuse max_tokens et reçoit un
-      // plafond plus haut pour son raisonnement ; corps inchangé pour gpt-4.1-mini.
+      // Paramètres lus dans la configuration : Luna refuse max_tokens, reçoit un
+      // plafond plus haut (13 séances : jusqu'à 7 150 tokens au banc du
+      // 19/12/2026), le niveau de raisonnement choisi et ses consignes
+      // d'écriture ; corps et prompt inchangés pour gpt-4.1-mini.
       requestBody = {
         model: aiConfig.model,
         messages: [
           { role: 'system', content: effectiveSystemPrompt },
-          { role: 'user', content: userPrompt }
+          { role: 'user', content: `${userPrompt}${formatInstruction}` }
         ],
         ...(aiConfig.supportsTemperature !== false && { temperature: 0.6 }),
-        [aiConfig.tokenParamName ?? 'max_tokens']: aiConfig.reasoning ? 8000 : 5500,
+        [aiConfig.tokenParamName ?? 'max_tokens']: aiConfig.reasoning ? 10000 : 5500,
+        ...(aiConfig.reasoningEffort && { reasoning_effort: aiConfig.reasoningEffort }),
       };
     }
 
