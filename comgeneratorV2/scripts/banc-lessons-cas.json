@@ -1,0 +1,226 @@
+[
+  {
+    "titre": "EPS 5e, handball, pédagogie active, 2 h : jouer en surnombre",
+    "entree": {
+      "subject": "EPS",
+      "topic": "Handball : créer et exploiter le surnombre pour progresser vers la cible",
+      "level": "5ème",
+      "pedagogy_type": "active",
+      "duration": "120",
+      "useRag": false
+    },
+    "attendus": [
+      "(^|\\n)###[^\\n]*Phase\\s*1\\b",
+      "(^|\\n)###[^\\n]*Phase\\s*2\\b",
+      "(^|\\n)###[^\\n]*Phase\\s*3\\b",
+      "(^|\\n)###[^\\n]*Phase\\s*4\\b",
+      "Différenciation",
+      "Évaluation"
+    ],
+    "interdits": [
+      "\\[(X|Formulation exacte|Observable|Nom explicite|Énoncé complet|Réponse attendue|Remédiation immédiate|Adaptation( \\d)?|Consigne (motrice précise|exacte)|Description|Préciser|Formulation de l'aide|Question de relance|Production attendue|Titre accrocheur[^\\]]*)\\]"
+    ],
+    "aide": [
+      1500,
+      5000
+    ]
+  },
+  {
+    "titre": "EPS 2nde, acrosport, pédagogie coopérative, 2 h : construire un enchaînement",
+    "entree": {
+      "subject": "EPS",
+      "topic": "Acrosport : construire un enchaînement de 4 figures en sécurité (rôles de porteur, voltigeur, pareur)",
+      "level": "Seconde",
+      "pedagogy_type": "cooperatif",
+      "duration": "120",
+      "useRag": false
+    },
+    "attendus": [
+      "(^|\\n)###[^\\n]*Phase\\s*1\\b",
+      "(^|\\n)###[^\\n]*Phase\\s*2\\b",
+      "(^|\\n)###[^\\n]*Phase\\s*3\\b",
+      "(^|\\n)###[^\\n]*Phase\\s*4\\b",
+      "Différenciation",
+      "Évaluation"
+    ],
+    "interdits": [
+      "\\[(X|Formulation exacte|Observable|Nom explicite|Énoncé complet|Réponse attendue|Remédiation immédiate|Adaptation( \\d)?|Consigne (motrice précise|exacte)|Description|Préciser|Formulation de l'aide|Question de relance|Production attendue|Titre accrocheur[^\\]]*)\\]"
+    ],
+    "aide": [
+      1500,
+      5000
+    ]
+  },
+  {
+    "titre": "Maths 5e, résolution de problèmes, 1 h : additionner des fractions",
+    "entree": {
+      "subject": "Mathématiques",
+      "topic": "Additionner et soustraire des fractions de dénominateurs différents (un dénominateur multiple de l'autre)",
+      "level": "5ème",
+      "pedagogy_type": "problemes",
+      "duration": "60",
+      "useRag": false
+    },
+    "attendus": [
+      "(^|\\n)###[^\\n]*Phase\\s*1\\b",
+      "(^|\\n)###[^\\n]*Phase\\s*2\\b",
+      "(^|\\n)###[^\\n]*Phase\\s*3\\b",
+      "(^|\\n)###[^\\n]*Phase\\s*4\\b",
+      "(^|\\n)###[^\\n]*Phase\\s*5\\b",
+      "Différenciation",
+      "Évaluation"
+    ],
+    "interdits": [
+      "\\[(X|Formulation exacte|Observable|Nom explicite|Énoncé complet|Réponse attendue|Remédiation immédiate|Adaptation( \\d)?|Consigne (motrice précise|exacte)|Description|Préciser|Formulation de l'aide|Question de relance|Production attendue|Titre accrocheur[^\\]]*)\\]"
+    ],
+    "aide": [
+      1500,
+      5000
+    ]
+  },
+  {
+    "titre": "Français 3e, pédagogie différenciée, 1 h : le paragraphe argumentatif",
+    "entree": {
+      "subject": "Français",
+      "topic": "Rédiger un paragraphe argumentatif : thèse, argument, exemple, connecteurs logiques",
+      "level": "3ème",
+      "pedagogy_type": "differenciee",
+      "duration": "60",
+      "useRag": false
+    },
+    "attendus": [
+      "(^|\\n)###[^\\n]*Phase\\s*1\\b",
+      "(^|\\n)###[^\\n]*Phase\\s*2\\b",
+      "(^|\\n)###[^\\n]*Phase\\s*3\\b",
+      "(^|\\n)###[^\\n]*Phase\\s*4\\b",
+      "(^|\\n)###[^\\n]*Phase\\s*5\\b",
+      "Différenciation",
+      "Évaluation"
+    ],
+    "interdits": [
+      "\\[(X|Formulation exacte|Observable|Nom explicite|Énoncé complet|Réponse attendue|Remédiation immédiate|Adaptation( \\d)?|Consigne (motrice précise|exacte)|Description|Préciser|Formulation de l'aide|Question de relance|Production attendue|Titre accrocheur[^\\]]*)\\]"
+    ],
+    "aide": [
+      1500,
+      5000
+    ]
+  },
+  {
+    "titre": "Histoire CM2, pédagogie par le jeu, 45 min : la Révolution française",
+    "entree": {
+      "subject": "Histoire",
+      "topic": "La Révolution française : de la prise de la Bastille à la Déclaration des droits de l'homme et du citoyen (1789)",
+      "level": "CM2",
+      "pedagogy_type": "jeu",
+      "duration": "45",
+      "useRag": false
+    },
+    "attendus": [
+      "(^|\\n)###[^\\n]*Phase\\s*1\\b",
+      "(^|\\n)###[^\\n]*Phase\\s*2\\b",
+      "(^|\\n)###[^\\n]*Phase\\s*3\\b",
+      "(^|\\n)###[^\\n]*Phase\\s*4\\b",
+      "(^|\\n)###[^\\n]*Phase\\s*5\\b",
+      "Différenciation",
+      "Évaluation",
+      "1789",
+      "Bastille"
+    ],
+    "interdits": [
+      "\\[(X|Formulation exacte|Observable|Nom explicite|Énoncé complet|Réponse attendue|Remédiation immédiate|Adaptation( \\d)?|Consigne (motrice précise|exacte)|Description|Préciser|Formulation de l'aide|Question de relance|Production attendue|Titre accrocheur[^\\]]*)\\]"
+    ],
+    "aide": [
+      1500,
+      5000
+    ]
+  },
+  {
+    "titre": "SVT terminale spé, classe inversée, 1 h 30 : mémoire immunitaire et vaccination",
+    "entree": {
+      "subject": "SVT",
+      "topic": "La mémoire immunitaire et le principe de la vaccination",
+      "level": "Terminale spécialité",
+      "pedagogy_type": "inverse",
+      "duration": "90",
+      "useRag": false
+    },
+    "attendus": [
+      "(^|\\n)###[^\\n]*Phase\\s*1\\b",
+      "(^|\\n)###[^\\n]*Phase\\s*2\\b",
+      "(^|\\n)###[^\\n]*Phase\\s*3\\b",
+      "(^|\\n)###[^\\n]*Phase\\s*4\\b",
+      "(^|\\n)###[^\\n]*Phase\\s*5\\b",
+      "Différenciation",
+      "Évaluation",
+      "mémoire",
+      "vaccin"
+    ],
+    "interdits": [
+      "\\[(X|Formulation exacte|Observable|Nom explicite|Énoncé complet|Réponse attendue|Remédiation immédiate|Adaptation( \\d)?|Consigne (motrice précise|exacte)|Description|Préciser|Formulation de l'aide|Question de relance|Production attendue|Titre accrocheur[^\\]]*)\\]"
+    ],
+    "aide": [
+      1500,
+      5000
+    ]
+  },
+  {
+    "titre": "Anglais 4e, pédagogie de projet, 1 h, avec document joint : raconter une sortie au prétérit",
+    "entree": {
+      "subject": "Anglais",
+      "topic": "Raconter une sortie scolaire au prétérit (verbes réguliers et irréguliers)",
+      "level": "4ème",
+      "pedagogy_type": "projet",
+      "duration": "60",
+      "documentContext": "Progression de l'équipe d'anglais — cycle 4, classe de 4e (niveau visé : A2).\nSéquence 3 : « Our school trip to London ».\nTâche finale : rédiger un article de blog de 80 mots racontant la sortie scolaire au prétérit, publié sur le blog de la classe.\nActivité langagière dominante : expression écrite ; activité secondaire : compréhension de l'oral.\nLexique : school trip, museum, double-decker bus, souvenir shop, guide, enjoy, visit.\nVerbes irréguliers à maîtriser : go/went, see/saw, take/took, eat/ate, buy/bought.\nCritères d'évaluation : prétérit correct, connecteurs first/then/after that/finally, au moins 2 verbes irréguliers.",
+      "useRag": false
+    },
+    "attendus": [
+      "(^|\\n)###[^\\n]*Phase\\s*1\\b",
+      "(^|\\n)###[^\\n]*Phase\\s*2\\b",
+      "(^|\\n)###[^\\n]*Phase\\s*3\\b",
+      "(^|\\n)###[^\\n]*Phase\\s*4\\b",
+      "(^|\\n)###[^\\n]*Phase\\s*5\\b",
+      "Différenciation",
+      "Évaluation",
+      "blog",
+      "went",
+      "bought|took|saw|ate",
+      "first|then|after that|finally"
+    ],
+    "interdits": [
+      "\\[(X|Formulation exacte|Observable|Nom explicite|Énoncé complet|Réponse attendue|Remédiation immédiate|Adaptation( \\d)?|Consigne (motrice précise|exacte)|Description|Préciser|Formulation de l'aide|Question de relance|Production attendue|Titre accrocheur[^\\]]*)\\]"
+    ],
+    "aide": [
+      1500,
+      6000
+    ]
+  },
+  {
+    "titre": "Physique-chimie 3e, pédagogie par objectifs, 1 h : la masse volumique",
+    "entree": {
+      "subject": "Physique-Chimie",
+      "topic": "La masse volumique : mesurer, calculer ρ = m / V et identifier un matériau",
+      "level": "3ème",
+      "pedagogy_type": "objectifs",
+      "duration": "60",
+      "useRag": false
+    },
+    "attendus": [
+      "(^|\\n)###[^\\n]*Phase\\s*1\\b",
+      "(^|\\n)###[^\\n]*Phase\\s*2\\b",
+      "(^|\\n)###[^\\n]*Phase\\s*3\\b",
+      "(^|\\n)###[^\\n]*Phase\\s*4\\b",
+      "(^|\\n)###[^\\n]*Phase\\s*5\\b",
+      "Différenciation",
+      "Évaluation",
+      "masse volumique"
+    ],
+    "interdits": [
+      "\\[(X|Formulation exacte|Observable|Nom explicite|Énoncé complet|Réponse attendue|Remédiation immédiate|Adaptation( \\d)?|Consigne (motrice précise|exacte)|Description|Préciser|Formulation de l'aide|Question de relance|Production attendue|Titre accrocheur[^\\]]*)\\]"
+    ],
+    "aide": [
+      1500,
+      5000
+    ]
+  }
+]
