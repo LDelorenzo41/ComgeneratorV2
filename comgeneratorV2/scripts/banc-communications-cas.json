@@ -39,7 +39,7 @@
   },
   {
     "fonction": "communication",
-    "titre": "Direction, ton strict : tapis de gymnastique dangereux",
+    "titre": "Direction, ton strict : tapis de gymnastique dangereux (aucune classe citée : collège par défaut)",
     "entree": {
       "destinataire": "Chef(fe) d'établissement / Chef(fe) adjoint",
       "ton": "Stricte",
@@ -47,7 +47,36 @@
       "signature": "M. Durand, coordonnateur EPS"
     },
     "objet": true,
-    "attendus": ["tapis", "2 mars", "remplac"],
+    "attendus": ["tapis", "2 mars", "remplac", "Madame la Principale,\\s*Monsieur le Principal"],
+    "interdits": ["Directri", "Directeur", "Proviseur"],
+    "aide": [1000, 2000]
+  },
+  {
+    "fonction": "communication",
+    "titre": "Direction de lycée, proviseure nommée : créneau au gymnase municipal",
+    "entree": {
+      "destinataire": "Chef(fe) d'établissement / Chef(fe) adjoint",
+      "ton": "Neutre",
+      "contenu": "Demander à Mme Leroy, proviseure, de réserver le gymnase municipal le jeudi de 14 h à 16 h pour les élèves de seconde à partir du 7 janvier, la piscine étant fermée pour travaux. La mairie attend une confirmation écrite de l'établissement avant le 20 décembre.",
+      "signature": "M. Durand, professeur d'EPS"
+    },
+    "objet": true,
+    "attendus": ["Madame la Proviseure", "jeudi", "14 ?h", "16 ?h", "seconde", "7 janvier", "20 décembre"],
+    "interdits": ["Monsieur le Proviseur", "Principal", "Directri", "Directeur"],
+    "aide": [1000, 2000]
+  },
+  {
+    "fonction": "communication",
+    "titre": "Direction de collège, principal adjoint nommé : sortie reportée",
+    "entree": {
+      "destinataire": "Chef(fe) d'établissement / Chef(fe) adjoint",
+      "ton": "Neutre",
+      "contenu": "Informer M. Benali, principal adjoint, que la course d'orientation des 3e B prévue le 15 janvier est annulée faute d'accompagnateur. Proposer de la reporter au 29 janvier si un second adulte peut se libérer. Le car est réservé et peut être décalé sans frais jusqu'au 8 janvier.",
+      "signature": "M. Durand, professeur d'EPS"
+    },
+    "objet": true,
+    "attendus": ["Monsieur le Principal adjoint", "3e ?B", "15 janvier", "29 janvier", "8 janvier"],
+    "interdits": ["Madame la Principale", "Proviseur", "Directri", "Directeur"],
     "aide": [1000, 2000]
   },
   {

@@ -21,7 +21,8 @@
 // - Mesures : statut HTTP, durée, tokens (dont raisonnement), crédits débités,
 //   modèle et paramètres réellement envoyés, réponse tronquée.
 // - Contrôles : réponse vide ou tronquée, ligne « Objet : », signature reprise,
-//   faits attendus (expressions régulières du cas), valeurs déduites par
+//   faits attendus et formules interdites (expressions régulières du cas,
+//   « attendus » et « interdits »), valeurs déduites par
 //   l'analyse du brouillon, longueur de la retouche « Plus court ». Les crédits
 //   sont comparés à la fourchette du cas, tirée des estimations de l'aide
 //   (src/help/tutorials/communication.md).
@@ -147,6 +148,7 @@ function controles(cas, res, m) {
     }
   }
   for (const motif of cas.attendus || []) if (!new RegExp(motif, 'i').test(texte)) a.push(`attendu absent : ${motif}`);
+  for (const motif of cas.interdits || []) if (new RegExp(motif, 'i').test(texte)) a.push(`interdit présent : ${motif}`);
   return a;
 }
 

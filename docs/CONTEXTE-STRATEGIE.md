@@ -283,6 +283,28 @@ Défaut relevé : « Madame la Directrice, » systématique vers la direction, e
 du prompt pris à la lettre. La bascule ne change pas les coûts au point de modifier
 l'aide, qui surestimait déjà messages et retouches avec gpt-4.1-mini.
 
+**Formule d'appel à la direction, corrigée le 19/12/2026** (prompt de
+`communication`, avant la bascule) : Principal(e) en collège, Proviseur(e) en lycée,
+Directeur/Directrice à l'école primaire seulement ; établissement déduit des
+classes citées, **collège par défaut** (choix de l'exploitant) ; les deux genres à
+la suite quand le destinataire n'est pas nommé. En production, gpt-4.1-mini écrit
+« Madame la Directrice » même à une proviseure nommée. Banc dédié (3 cas
+« direction » dont un lycée et un adjoint, contrôles `attendus` et `interdits`) :
+9 formules justes sur 9 avec GPT-6 Luna (3 essais), 6 sur 6 avec gpt-4.1-mini
+(retour arrière sûr). Coût : environ +230 crédits par courrier à la direction, dus
+à la consigne plus longue ; on reste vers le bas de la fourchette de l'aide.
+
+**Usage mesuré** (requête du 19/12/2026 sur `credit_ledger`, 90 jours,
+359 générations) : 80 % tournent déjà sur GPT-6 Luna (synthèses 216, appréciations
+68). Restent sur gpt-4.1-mini : séances 22 (12 comptes, coût moyen 5 045, collé au
+plafond de 5 000 ou 6 000, donc prix inchangé pour l'utilisateur après bascule),
+communications 22 (2 comptes au plus ; références : message 1 013, réponse 957,
+analyse 1 225, retouche 638), scénarios 6 (5 comptes, moyenne 6 147, sans plafond ;
+un essai sur Luna sans `reasoning_effort` : 7 618), exercices 6 (coût fixe 1 000).
+Conséquence : l'observation de la bascule des communications verra très peu
+d'usages réels ; le contrôle repose sur le banc et sur un essai réel par fonction
+le jour du déploiement.
+
 ### Extinction du mode managé : elle est automatique
 
 Le système refuse déjà une génération lorsque le solde atteint zéro. Une fois les

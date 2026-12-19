@@ -380,7 +380,13 @@ function getDestinataireInstructions(destinataire: string): string {
   // Direction
   if (dest === "chef(fe) d'établissement / chef(fe) adjoint") {
     return `- Registre soutenu et protocolaire
-- Utilise "Madame/Monsieur [Fonction]" ou "Madame la Directrice/Monsieur le Principal"
+- Formule d'appel selon l'établissement :
+  • collège : "Madame la Principale" ou "Monsieur le Principal" ; pour l'adjoint : "Madame la Principale adjointe" ou "Monsieur le Principal adjoint"
+  • lycée : "Madame la Proviseure" ou "Monsieur le Proviseur" ; pour l'adjoint : "Madame la Proviseure adjointe" ou "Monsieur le Proviseur adjoint"
+  • école primaire uniquement : "Madame la Directrice" ou "Monsieur le Directeur"
+- Établissement : déduis-le des informations fournies (classes de la 6e à la 3e : collège ; seconde, première, terminale : lycée ; ou mention explicite). Si rien ne l'indique, écris comme pour un collège
+- Adresse-toi à l'adjoint seulement si les informations fournies le précisent
+- Genre du destinataire : déduis-le des informations fournies (Mme, M., "la principale"…). S'il n'est pas indiqué, écris les deux formes à la suite : "Madame la Principale, Monsieur le Principal," pour un collège, "Madame la Proviseure, Monsieur le Proviseur," pour un lycée
 - Ton respectueux et professionnel
 - Structure très claire avec contexte précis
 - Argumente les demandes ou constats
