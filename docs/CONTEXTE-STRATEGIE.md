@@ -243,6 +243,68 @@ semaines de chantier. Mesurer avant de concevoir.
 | **début mai 2027** | **Fermeture de la micro-entreprise.** Clôture Stripe. Les soldes acquis restent utilisables. |
 | ensuite | ProfAssist gratuit, ~12 €/an. |
 
+### Bascule du 14 janvier 2027 : calendrier (plan du 07/12/2026)
+
+Préparation sans déploiement pendant les conseils de classe (jusqu'au 18/12) :
+mesure de l'usage par outil dans `credit_ledger`, code et banc d'essai par outil,
+lecture de la qualité par l'exploitant. Puis une bascule à la fois pendant les
+vacances, chacune suivie de sa fenêtre d'observation :
+
+| Date | Outil | Fonctions à déployer |
+|---|---|---|
+| sam. 19/12 | Communications | `communication`, `reply`, `communication-brief`, `communication-revise` |
+| mar. 22/12 | Exercices | `exercises` |
+| sam. 26/12 | Séances | `lessons` |
+| mar. 29/12 | Scénarios | `scenario` |
+| sam. 02/01 | Chat documentaire (admin, s'il est conservé) | `rag-chat`, `rag-ingest` |
+
+Une bascule peut glisser jusqu'au 08/01, pas au-delà : la semaine de rentrée
+(04 → 13/01) est la seule observation en usage réel avec retour arrière possible.
+Après chaque déploiement : une génération réelle, puis contrôle dans
+`credit_ledger` (colonne `model` à `gpt-6-luna`, crédits proches de ceux du banc).
+
+Constats qui ont fixé le plan : séances, scénarios, exercices et le module partagé
+des communications n'envoyaient pas `reasoning_effort`, si bien que Luna y aurait
+raisonné au niveau par défaut (2,5 fois plus de tokens, 4 fois plus de temps) ;
+scénarios et communications facturent les tokens réels sans plafond ; aucune
+réponse n'est diffusée au fil de l'eau, et une Edge Function est coupée vers 150 s.
+Décisions ouvertes : communications déployées en une seule étape, sort du chat
+documentaire, plafond du coût des scénarios.
+
+**Communications, banc du 19/12/2026** (`scripts/banc-communications.mjs`,
+2 passages × 15 cas sur les 4 fonctions) : 30 réponses exploitables sur 30 pour
+chaque variante, aucune tronquée, aucune alerte. GPT-6 Luna sans raisonnement :
++4 % de crédits en moyenne (messages +10 %, tirés par le bilan de commission,
+2 336 → 3 087 à 3 407 tokens ; réponses −5 % ; analyse +1 % ; retouches stables),
+2,7 s en moyenne contre 3,8 s, 19,4 s au plus. Plus fidèle que gpt-4.1-mini, qui
+invente une année et des suites dans le rapport d'incident ; analyse du brouillon
+plus pertinente (manques signalés, ton). Niveau `low` : aucun gain visible, +9 %.
+Défaut relevé : « Madame la Directrice, » systématique vers la direction, exemple
+du prompt pris à la lettre. La bascule ne change pas les coûts au point de modifier
+l'aide, qui surestimait déjà messages et retouches avec gpt-4.1-mini.
+
+**Formule d'appel à la direction, corrigée le 19/12/2026** (prompt de
+`communication`, avant la bascule) : Principal(e) en collège, Proviseur(e) en lycée,
+Directeur/Directrice à l'école primaire seulement ; établissement déduit des
+classes citées, **collège par défaut** (choix de l'exploitant) ; les deux genres à
+la suite quand le destinataire n'est pas nommé. En production, gpt-4.1-mini écrit
+« Madame la Directrice » même à une proviseure nommée. Banc dédié (3 cas
+« direction » dont un lycée et un adjoint, contrôles `attendus` et `interdits`) :
+9 formules justes sur 9 avec GPT-6 Luna (3 essais), 6 sur 6 avec gpt-4.1-mini
+(retour arrière sûr). Coût : environ +230 crédits par courrier à la direction, dus
+à la consigne plus longue ; on reste vers le bas de la fourchette de l'aide.
+
+**Usage mesuré** (requête du 19/12/2026 sur `credit_ledger`, 90 jours,
+359 générations) : 80 % tournent déjà sur GPT-6 Luna (synthèses 216, appréciations
+68). Restent sur gpt-4.1-mini : séances 22 (12 comptes, coût moyen 5 045, collé au
+plafond de 5 000 ou 6 000, donc prix inchangé pour l'utilisateur après bascule),
+communications 22 (2 comptes au plus ; références : message 1 013, réponse 957,
+analyse 1 225, retouche 638), scénarios 6 (5 comptes, moyenne 6 147, sans plafond ;
+un essai sur Luna sans `reasoning_effort` : 7 618), exercices 6 (coût fixe 1 000).
+Conséquence : l'observation de la bascule des communications verra très peu
+d'usages réels ; le contrôle repose sur le banc et sur un essai réel par fonction
+le jour du déploiement.
+
 ### Extinction du mode managé : elle est automatique
 
 Le système refuse déjà une génération lorsque le solde atteint zéro. Une fois les

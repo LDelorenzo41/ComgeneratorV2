@@ -1,6 +1,6 @@
 // supabase/functions/communication/index.ts
-// VERSION AVEC CHOIX DE MODÈLE IA (GPT-4.1-mini par défaut, GPT-5 mini, Mistral Medium)
-// et DÉBIT DES CRÉDITS CÔTÉ SERVEUR (lot 1) :
+// Modèle IA résolu par resolveAIConfig (_shared/ai.ts) : GPT-6 Luna par défaut
+// (constante DEFAUT_LUNA). DÉBIT DES CRÉDITS CÔTÉ SERVEUR (lot 1) :
 //   - vérification du solde avant génération (402 si épuisé)
 //   - plafond de requêtes par minute (429)
 //   - débit du coût réel via consume_credits, tracé dans credit_ledger
@@ -380,7 +380,13 @@ function getDestinataireInstructions(destinataire: string): string {
   // Direction
   if (dest === "chef(fe) d'établissement / chef(fe) adjoint") {
     return `- Registre soutenu et protocolaire
-- Utilise "Madame/Monsieur [Fonction]" ou "Madame la Directrice/Monsieur le Principal"
+- Formule d'appel selon l'établissement :
+  • collège : "Madame la Principale" ou "Monsieur le Principal" ; pour l'adjoint : "Madame la Principale adjointe" ou "Monsieur le Principal adjoint"
+  • lycée : "Madame la Proviseure" ou "Monsieur le Proviseur" ; pour l'adjoint : "Madame la Proviseure adjointe" ou "Monsieur le Proviseur adjoint"
+  • école primaire uniquement : "Madame la Directrice" ou "Monsieur le Directeur"
+- Établissement : déduis-le des informations fournies (classes de la 6e à la 3e : collège ; seconde, première, terminale : lycée ; ou mention explicite). Si rien ne l'indique, écris comme pour un collège
+- Adresse-toi à l'adjoint seulement si les informations fournies le précisent
+- Genre du destinataire : déduis-le des informations fournies (Mme, M., "la principale"…). S'il n'est pas indiqué, écris les deux formes à la suite : "Madame la Principale, Monsieur le Principal," pour un collège, "Madame la Proviseure, Monsieur le Proviseur," pour un lycée
 - Ton respectueux et professionnel
 - Structure très claire avec contexte précis
 - Argumente les demandes ou constats

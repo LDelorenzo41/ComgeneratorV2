@@ -241,8 +241,8 @@ Réponds UNIQUEMENT avec un objet JSON valide, sans balise markdown, sans texte 
 
     const prompt = isReplyMode ? replyPrompt : createPrompt;
 
-    // Marges larges : une réponse tronquée casse le JSON (gpt-5-mini consomme
-    // en plus des tokens de raisonnement sur ce plafond)
+    // Marges larges : une réponse tronquée casse le JSON (un modèle qui raisonne
+    // consomme en plus des tokens de raisonnement sur ce plafond)
     const tokenLimit = aiConfig.reasoning ? 4000 : 2500;
 
     try {
@@ -278,9 +278,10 @@ Réponds UNIQUEMENT avec un objet JSON valide, sans balise markdown, sans texte 
       }
 
       if (!parsed || !contenu) {
-        // Le début de la réponse brute est journalisé pour diagnostic
-        // (Dashboard → Edge Functions → communication-brief → Logs)
-        console.error(`[communication-brief] JSON inexploitable (${aiConfig.model}):`, content.slice(0, 500));
+        // Journalisé pour diagnostic (Dashboard → Edge Functions →
+        // communication-brief → Logs) : le modèle et la longueur seulement,
+        // jamais la réponse, qui reformule le brouillon et peut nommer des élèves.
+        console.error(`[communication-brief] JSON inexploitable (${aiConfig.model}) : ${content.length} caractères`);
         return jsonResponse(corsHeaders, 500, {
           error: "L'analyse du brouillon a échoué. Veuillez réessayer."
         });
