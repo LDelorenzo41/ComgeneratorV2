@@ -1144,12 +1144,19 @@ Génère maintenant le scénario pédagogique complet :`}`;
     console.log(`[scenario] Generated ${content.length} chars with ${aiConfig.model}`);
     console.log(`[scenario] RAG sources returned: ${ragSources.length}`);
 
-    // ✅ Débit du coût réel côté serveur (aucun plafond côté client sur les
-    // scénarios : le montant reste identique à celui d'aujourd'hui).
+    // ✅ Débit côté serveur, plafonné à 6 000 crédits plus 1 crédit pour
+    // 4 caractères de ce que le corpus et les documents ajoutent à la demande :
+    // le montant qu'annoncent l'encadré de la page et l'aide (« environ
+    // 6 000 tokens sans corpus ni document », la consommation augmentant
+    // d'autant avec eux). GPT-6 Luna consomme environ 8 000 tokens par
+    // scénario, contre 6 000 pour gpt-4.1-mini (banc d'essai du 19/12/2026) :
+    // l'exploitant absorbe la différence jusqu'au passage aux clés personnelles.
     // `remainingTokens` n'est renvoyé que si le débit a réussi : sinon le
-    // front applique son débit client historique (aucun débit perdu).
-    const cost = aiData.usage?.total_tokens
+    // front applique son débit client historique, au coût réel sans plafond
+    // (aucun débit perdu).
+    const rawCost = aiData.usage?.total_tokens
       || Math.ceil((effectiveSystemPrompt.length + userPrompt.length + content.length) / 4);
+    const cost = Math.min(rawCost, 6000 + Math.ceil((ragContext.length + documentsContext.length) / 4));
     const remainingTokens = await consumeCredits(
       user.id,
       cost,
