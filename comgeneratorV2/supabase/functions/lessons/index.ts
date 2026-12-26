@@ -14,13 +14,20 @@ import { getBalance, consumeCredits, countRecentDebits } from '../_shared/credit
 // Plafond de générations par utilisateur et par minute (compté sur credit_ledger)
 const RATE_LIMIT_PER_MINUTE = 10;
 
+// Modèle par défaut des séances : GPT-6 Luna (gpt-4.1-mini est retiré par
+// OpenAI le 14/01/2027), validé au banc d'essai le 19/12/2026
+// (scripts/banc-generation.mjs --fonction lessons).
+// Retour arrière possible jusqu'au 13/01/2027 : passer à false, redéployer.
+const DEFAUT_LUNA = true;
+
 // =====================================================
 // CONFIGURATION DES MODÈLES IA
 // =====================================================
 
 function resolveAIConfig(aiModel, openaiKey, mistralKey) {
-  // Modèle par défaut : gpt-4.1-mini
+  // Modèle par défaut : GPT-6 Luna (DEFAUT_LUNA), sinon gpt-4.1-mini (comportement historique)
   if (!aiModel || aiModel === 'default') {
+    if (DEFAUT_LUNA) return resolveAIConfig('gpt-6-luna', openaiKey, mistralKey);
     return {
       endpoint: 'https://api.openai.com/v1/chat/completions',
       headers: {
@@ -53,7 +60,7 @@ function resolveAIConfig(aiModel, openaiKey, mistralKey) {
   }
 
   // GPT-6 Luna : remplaçant officiel de gpt-4o-mini et gpt-4.1-mini, retirés par
-  // OpenAI le 14/01/2027. Proposé en option avant d'en faire le modèle par défaut.
+  // OpenAI le 14/01/2027. Modèle par défaut des séances (DEFAUT_LUNA).
   // Testé le 08/11/2026 (scripts/tester-modele.mjs) : Chat Completions, max_tokens
   // refusé au profit de max_completion_tokens, temperature non envoyée, une partie
   // du plafond consommée par le raisonnement (d'où reasoning: true).
@@ -69,7 +76,15 @@ function resolveAIConfig(aiModel, openaiKey, mistralKey) {
       supportsTemperature: false,
       isResponsesAPI: false,
       isDefault: false,
-      reasoning: true
+      reasoning: true,
+      // Raisonnement « low » (banc d'essai du 19/12/2026) : sans raisonnement,
+      // 2 séances de maths sur 3 sortaient du sujet imposé (1/3 + 1/4 pour des
+      // dénominateurs multiples l'un de l'autre), aucune en « low », plus
+      // rapide de surcroît (42 s en moyenne contre 49 s).
+      reasoningEffort: 'low',
+      // Fractions et formules en LaTeX sans consigne contraire (même banc) :
+      // affichées à l'écran, brutes dans l'export PDF des séances.
+      plainTextMath: true
     };
   }
 
@@ -92,8 +107,9 @@ function resolveAIConfig(aiModel, openaiKey, mistralKey) {
     };
   }
 
-  // Fallback
+  // Fallback : modèle par défaut si choix non reconnu
   console.warn(`Modèle non reconnu: ${aiModel}, utilisation du modèle par défaut`);
+  if (DEFAUT_LUNA) return resolveAIConfig('gpt-6-luna', openaiKey, mistralKey);
   return {
     endpoint: 'https://api.openai.com/v1/chat/completions',
     headers: {
@@ -1203,7 +1219,7 @@ ${ragContext ? `---
 ✅ Les interventions enseignant sont FORMULÉES EXACTEMENT
 ✅ La différenciation est CONCRÈTE (pas de formules vagues)
 ${isEPS ? '✅ 75% minimum de temps en activité motrice effective' : '✅ Alternance judicieuse des modalités de travail'}
-✅ Document exploitable IMMÉDIATEMENT sans interprétation
+✅ Document exploitable IMMÉDIATEMENT sans interprétation${aiConfig.plainTextMath ? "\n✅ Fractions et formules écrites en texte simple (3/4, v = d / t), sans notation LaTeX : la séance est aussi exportée en PDF, qui ne l'affiche pas" : ''}
 ${ragContext ? '✅ Les sources documentaires sont CITÉES explicitement avec [Source : nom_du_document]' : ''}
 ${noMetaInstruction}
 ${ragContext ? `
@@ -1245,8 +1261,9 @@ Génère maintenant cette séance avec le niveau d'expertise attendu.`}`;
       };
     } else {
       // gpt-4.1-mini et GPT-6 Luna : séparation system/user pour meilleur suivi du contexte RAG.
-      // Paramètres lus dans la configuration : Luna refuse max_tokens et ne reçoit
-      // pas de temperature ; corps inchangé pour gpt-4.1-mini.
+      // Paramètres lus dans la configuration : Luna refuse max_tokens, ne reçoit
+      // pas de temperature mais le niveau de raisonnement choisi ; corps
+      // inchangé pour gpt-4.1-mini.
       requestBody = {
         model: aiConfig.model,
         messages: [
@@ -1254,7 +1271,8 @@ Génère maintenant cette séance avec le niveau d'expertise attendu.`}`;
           { role: 'user', content: userPromptContent }
         ],
         ...(aiConfig.supportsTemperature !== false && { temperature: 0.7 }),
-        [aiConfig.tokenParamName ?? 'max_tokens']: 10000
+        [aiConfig.tokenParamName ?? 'max_tokens']: 10000,
+        ...(aiConfig.reasoningEffort && { reasoning_effort: aiConfig.reasoningEffort })
       };
     }
 
