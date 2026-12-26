@@ -1,0 +1,205 @@
+[
+  {
+    "titre": "EPS 5e — demi-fond, 6 séances de 55 min (valeurs par défaut du formulaire)",
+    "entree": {
+      "matiere": "EPS",
+      "niveau": "5e",
+      "theme": "Demi-fond : courir longtemps à une allure régulière et adaptée",
+      "pointDepart": "Élèves qui partent trop vite et marchent ensuite ; peu connaissent leur VMA ; trois élèves asthmatiques.",
+      "attendus": "Réaliser une course de 2 x 6 minutes à une allure régulière choisie à partir de sa VMA, en s'appuyant sur des repères de temps et de ressenti.",
+      "nombreSeances": 6,
+      "dureeSeance": 55,
+      "useRag": false
+    },
+    "attendus": [
+      "Notes p[ée]dagogiques",
+      "VMA|vitesse maximale a[ée]robie",
+      "allure"
+    ],
+    "interdits": [
+      "\\[Source\\s*:"
+    ],
+    "aide": [
+      4500,
+      7500
+    ]
+  },
+  {
+    "titre": "Mathématiques 4e — théorème de Pythagore, 8 séances de 55 min",
+    "entree": {
+      "matiere": "Mathématiques",
+      "niveau": "4e",
+      "theme": "Le théorème de Pythagore et sa réciproque",
+      "pointDepart": "Carrés et racines carrées vus en début d'année, encore fragiles ; confusion fréquente entre côté et hypoténuse.",
+      "attendus": "Calculer une longueur dans un triangle rectangle ; démontrer qu'un triangle est rectangle ou ne l'est pas, en rédigeant correctement.",
+      "nombreSeances": 8,
+      "dureeSeance": 55,
+      "useRag": false
+    },
+    "attendus": [
+      "Notes p[ée]dagogiques",
+      "hypot[ée]nuse",
+      "r[ée]ciproque"
+    ],
+    "interdits": [
+      "\\[Source\\s*:"
+    ],
+    "aide": [
+      4500,
+      7500
+    ]
+  },
+  {
+    "titre": "Français 6e — écrire la suite d'un conte, 6 séances de 55 min",
+    "entree": {
+      "matiere": "Français",
+      "niveau": "6e",
+      "theme": "Le conte merveilleux : lire des contes et écrire la suite d'un conte",
+      "pointDepart": "Lecture des contes de Perrault en CM2 pour la moitié de la classe ; écrits courts, peu de connecteurs temporels.",
+      "attendus": "Écrire la suite d'un conte d'une vingtaine de lignes qui respecte le schéma narratif, en employant passé simple et imparfait.",
+      "nombreSeances": 6,
+      "dureeSeance": 55,
+      "useRag": false
+    },
+    "attendus": [
+      "Notes p[ée]dagogiques",
+      "sch[ée]ma narratif",
+      "pass[ée] simple"
+    ],
+    "interdits": [
+      "\\[Source\\s*:"
+    ],
+    "aide": [
+      4500,
+      7500
+    ]
+  },
+  {
+    "titre": "Sciences CE2 — les états de l'eau, 5 séances de 45 min",
+    "entree": {
+      "matiere": "Questionner le monde",
+      "niveau": "CE2",
+      "theme": "L'eau dans tous ses états : solide, liquide, gaz",
+      "pointDepart": "Les élèves pensent que l'eau qui sèche « disparaît » ; la vapeur est confondue avec la buée.",
+      "attendus": "Identifier les trois états de l'eau et les changements d'état (fusion, solidification, évaporation) ; savoir que l'eau ne disparaît pas.",
+      "nombreSeances": 5,
+      "dureeSeance": 45,
+      "useRag": false
+    },
+    "attendus": [
+      "Notes p[ée]dagogiques",
+      "solide",
+      "liquide",
+      "gaz|vapeur",
+      "[ée]vaporation"
+    ],
+    "interdits": [
+      "\\[Source\\s*:"
+    ],
+    "aide": [
+      4500,
+      7500
+    ]
+  },
+  {
+    "titre": "Physique-chimie 2nde — réfraction de la lumière, 4 séances de 90 min",
+    "entree": {
+      "matiere": "Physique-chimie",
+      "niveau": "Seconde",
+      "theme": "Réfraction de la lumière et loi de Snell-Descartes",
+      "pointDepart": "Propagation rectiligne de la lumière connue ; fonctions trigonométriques peu maîtrisées sur calculatrice.",
+      "attendus": "Exploiter la loi de Snell-Descartes pour la réfraction ; mesurer des angles d'incidence et de réfraction ; déterminer un indice de réfraction.",
+      "nombreSeances": 4,
+      "dureeSeance": 90,
+      "useRag": false
+    },
+    "attendus": [
+      "Notes p[ée]dagogiques",
+      "indice",
+      "Snell|Descartes",
+      "sin"
+    ],
+    "interdits": [
+      "\\[Source\\s*:"
+    ],
+    "aide": [
+      4500,
+      7500
+    ]
+  },
+  {
+    "titre": "Anglais 3e — present perfect et prétérit, 10 séances de 55 min",
+    "entree": {
+      "matiere": "Anglais",
+      "niveau": "3e",
+      "theme": "Talking about experiences: present perfect vs simple past",
+      "pointDepart": "Prétérit simple connu (A2), present perfect vu en 4e mais très peu employé ; oral hésitant.",
+      "attendus": "Raconter à l'oral une expérience vécue en distinguant present perfect et prétérit (ever / never / last year), niveau A2+ du CECRL.",
+      "nombreSeances": 10,
+      "dureeSeance": 55,
+      "useRag": false
+    },
+    "attendus": [
+      "Notes p[ée]dagogiques",
+      "present perfect",
+      "pr[ée]t[ée]rit|simple past"
+    ],
+    "interdits": [
+      "\\[Source\\s*:"
+    ],
+    "aide": [
+      4500,
+      7500
+    ]
+  },
+  {
+    "titre": "EPS Terminale — badminton, 13 séances de 2 h (maximum du formulaire)",
+    "entree": {
+      "matiere": "EPS",
+      "niveau": "Terminale",
+      "theme": "Badminton : gagner le match en construisant le point",
+      "pointDepart": "Échanges longs en cloche au centre du terrain ; services courts mal maîtrisés ; peu de jeu en profondeur.",
+      "attendus": "Gagner un match en créant et exploitant un déséquilibre adverse (profondeur, latéralité) ; analyser son jeu et celui de son partenaire (AFL du baccalauréat).",
+      "nombreSeances": 13,
+      "dureeSeance": 120,
+      "useRag": false
+    },
+    "attendus": [
+      "Notes p[ée]dagogiques",
+      "volant",
+      "AFL|baccalaur[ée]at"
+    ],
+    "interdits": [
+      "\\[Source\\s*:"
+    ],
+    "aide": [
+      4500,
+      7500
+    ]
+  },
+  {
+    "titre": "Français 4e — poésie lyrique, avec un document de l'enseignant, 5 séances de 55 min",
+    "entree": {
+      "matiere": "Français",
+      "niveau": "4e",
+      "theme": "La poésie lyrique : dire l'amour et le deuil",
+      "pointDepart": "Les élèves associent la poésie à la rime ; lecture à voix haute peu expressive ; vocabulaire des émotions pauvre.",
+      "attendus": "Analyser l'expression des sentiments dans un poème lyrique ; dire un poème de façon expressive ; écrire un court poème lyrique.",
+      "nombreSeances": 5,
+      "dureeSeance": 55,
+      "useRag": false,
+      "documentsContent": "Demain, dès l'aube, à l'heure où blanchit la campagne,\nJe partirai. Vois-tu, je sais que tu m'attends.\nJ'irai par la forêt, j'irai par la montagne.\nJe ne puis demeurer loin de toi plus longtemps.\n\nJe marcherai les yeux fixés sur mes pensées,\nSans rien voir au dehors, sans entendre aucun bruit,\nSeul, inconnu, le dos courbé, les mains croisées,\nTriste, et le jour pour moi sera comme la nuit.\n\nJe ne regarderai ni l'or du soir qui tombe,\nNi les voiles au loin descendant vers Harfleur,\nEt quand j'arriverai, je mettrai sur ta tombe\nUn bouquet de houx vert et de bruyère en fleur.\n\nVictor Hugo, Les Contemplations, 1856",
+      "documentNames": [
+        "demain-des-l-aube.txt"
+      ]
+    },
+    "attendus": [
+      "Notes p[ée]dagogiques",
+      "Demain, d[èe]s l'aube|Hugo"
+    ],
+    "aide": [
+      4500,
+      8000
+    ]
+  }
+]
