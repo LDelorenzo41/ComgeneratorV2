@@ -12,9 +12,24 @@ import {
   Tooltip,
   Legend,
   Filler,
+  LineController,
+  BarController,
+  PieController,
+  DoughnutController,
+  RadarController,
+  PolarAreaController,
+  ScatterController,
+  BubbleController,
 } from 'chart.js';
 import { Chart } from 'react-chartjs-2';
 
+// Les contrôleurs doivent être enregistrés ici : le composant générique <Chart>
+// n'en enregistre aucun. En développement, l'import de react-chartjs-2 le fait
+// par effet de bord, mais l'assemblage de production élimine ces appels
+// (sideEffects: false, appels annotés « pure ») : sans cette liste, tout bloc
+// ```chart lève « "line" is not a registered controller. » en production seulement.
+// Ne pas écrire l'annotation elle-même dans ce commentaire : esbuild la lirait
+// et supprimerait l'appel ci-dessous du bundle de production.
 ChartJS.register(
   CategoryScale,
   LinearScale,
@@ -26,7 +41,15 @@ ChartJS.register(
   Title,
   Tooltip,
   Legend,
-  Filler
+  Filler,
+  LineController,
+  BarController,
+  PieController,
+  DoughnutController,
+  RadarController,
+  PolarAreaController,
+  ScatterController,
+  BubbleController
 );
 
 interface ChartConfig {
