@@ -305,6 +305,26 @@ Conséquence : l'observation de la bascule des communications verra très peu
 d'usages réels ; le contrôle repose sur le banc et sur un essai réel par fonction
 le jour du déploiement.
 
+**Séances d'EPS : durées des phases, corrigées le 29/12/2026** (prompt de
+`lessons`, partie EPS seule ; déploiement à part, avant la rentrée du 04/01). Le
+gabarit fixait l'échauffement à 12-15 min et le retour au calme à 8-10 min, plus
+55 % et 20 % de la durée : 65 à 70 min au total pour 1 h, 110 à 115 min pour 2 h
+(seule la séance d'1 h 30 tombait juste). gpt-4.1-mini recopie ces valeurs,
+fourchettes comprises ; GPT-6 Luna aussi pour 2 h (114 à 115 min), mais rattrape
+le dépassement d'1 h ou de 55 min en rognant l'apprentissage moteur (28 min au
+lieu des 33 annoncés). Répartition choisie par l'exploitant, arrondie à 5 min :
+échauffement 15 % (de 10 à 15 min), situation complexe 20 %, retour au calme 10 %
+(de 5 à 10 min), apprentissage moteur = le reste ; 1 h → 10 + 35 + 10 + 5,
+2 h → 15 + 70 + 25 + 10. Le détail des phases 1 et 4 suit (3 + 3 + 4 ou
+4 + 5 + 6 min ; 2 + 3 ou 5 + 5 min). Prompt des autres matières identique à
+l'octet près. Le banc additionne désormais les durées des titres de phase (cas
+EPS d'1 h et de 55 min ajoutés, 55 min n'étant pas proposé par le formulaire).
+Banc du 29/12 (4 cas EPS, 2 essais) : 16 séances justes sur 16 avec Luna, contre
+4 sur 8 avant ; tokens, durée (47 s en moyenne, 56 s au plus) et crédits (plafond
+de 5 000) inchangés. Retour arrière sur gpt-4.1-mini : 4 sur 4, contre 0 sur 4.
+Seule alerte restante, avant comme après : un schéma de l'espace dessiné avec des
+« | » dans un bloc de code, que `convertMarkdownTablesToHtml` prend pour un tableau.
+
 ### Extinction du mode managé : elle est automatique
 
 Le système refuse déjà une génération lorsque le solde atteint zéro. Une fois les
