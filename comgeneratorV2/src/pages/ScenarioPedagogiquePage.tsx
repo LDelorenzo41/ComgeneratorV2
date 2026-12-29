@@ -365,7 +365,7 @@ export function ScenarioPedagogiquePage() {
           const char = innerContent[j];
           
           if (char === '(' || char === '[' || char === '{') depth++;
-          if (char === ')' || char === ']' || char === '}') depth--;
+          if (char === ')' || char === ']' || char === '}') depth = Math.max(0, depth - 1);
           
           if (char === '|' && depth === 0) {
             cells.push(currentCell.trim());
