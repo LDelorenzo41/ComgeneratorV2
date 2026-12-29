@@ -52,6 +52,60 @@
     ]
   },
   {
+    "titre": "EPS 6e, demi-fond, pédagogie différenciée, 1 h : courir à allure régulière",
+    "entree": {
+      "subject": "EPS",
+      "topic": "Demi-fond : courir 6 minutes à une allure régulière annoncée avant la course",
+      "level": "6ème",
+      "pedagogy_type": "differenciee",
+      "duration": "60",
+      "useRag": false
+    },
+    "attendus": [
+      "(^|\\n)###[^\\n]*Phase\\s*1\\b",
+      "(^|\\n)###[^\\n]*Phase\\s*2\\b",
+      "(^|\\n)###[^\\n]*Phase\\s*3\\b",
+      "(^|\\n)###[^\\n]*Phase\\s*4\\b",
+      "Différenciation",
+      "Évaluation",
+      "allure"
+    ],
+    "interdits": [
+      "\\[(X|Formulation exacte|Observable|Nom explicite|Énoncé complet|Réponse attendue|Remédiation immédiate|Adaptation( \\d)?|Consigne (motrice précise|exacte)|Description|Préciser|Formulation de l'aide|Question de relance|Production attendue|Titre accrocheur[^\\]]*)\\]"
+    ],
+    "aide": [
+      1500,
+      5000
+    ]
+  },
+  {
+    "titre": "EPS 3e, badminton, résolution de problèmes, 55 min (durée absente du formulaire) : rompre l'échange",
+    "entree": {
+      "subject": "EPS",
+      "topic": "Badminton : rompre l'échange en jouant dans les espaces libres (fond de court, avant du court)",
+      "level": "3ème",
+      "pedagogy_type": "problemes",
+      "duration": "55",
+      "useRag": false
+    },
+    "attendus": [
+      "(^|\\n)###[^\\n]*Phase\\s*1\\b",
+      "(^|\\n)###[^\\n]*Phase\\s*2\\b",
+      "(^|\\n)###[^\\n]*Phase\\s*3\\b",
+      "(^|\\n)###[^\\n]*Phase\\s*4\\b",
+      "Différenciation",
+      "Évaluation",
+      "volant"
+    ],
+    "interdits": [
+      "\\[(X|Formulation exacte|Observable|Nom explicite|Énoncé complet|Réponse attendue|Remédiation immédiate|Adaptation( \\d)?|Consigne (motrice précise|exacte)|Description|Préciser|Formulation de l'aide|Question de relance|Production attendue|Titre accrocheur[^\\]]*)\\]"
+    ],
+    "aide": [
+      1500,
+      5000
+    ]
+  },
+  {
     "titre": "Maths 5e, résolution de problèmes, 1 h : additionner des fractions",
     "entree": {
       "subject": "Mathématiques",

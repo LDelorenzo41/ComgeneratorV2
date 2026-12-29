@@ -156,6 +156,45 @@ function cleanOutputText(text: string, isMistral: boolean): string {
 }
 
 // =====================================================
+// EPS : DURÉES DES QUATRE PHASES
+// =====================================================
+
+/**
+ * Durées des phases d'une séance d'EPS, qui totalisent exactement la durée
+ * demandée. Répartition validée par l'exploitant (professeur d'EPS) le
+ * 29/12/2026, arrondie à 5 min :
+ *   - échauffement : 15 %, entre 10 et 15 min (10 min jusqu'à 1 h 15) ;
+ *   - situation complexe / match : 20 % ;
+ *   - retour au calme + bilan : 10 %, entre 5 et 10 min (5 min jusqu'à 1 h) ;
+ *   - apprentissage moteur : le reste.
+ * Avant : échauffement 12-15 min et retour au calme 8-10 min fixes, plus 55 %
+ * et 20 % de la durée, soit 65 à 70 min pour 1 h et 110 à 115 min pour 2 h,
+ * que les modèles recopient (banc du 19/12/2026 : 114 à 115 min pour 2 h).
+ * Le détail des phases 1 et 4 du gabarit suit les mêmes valeurs.
+ */
+function repartitionEPS(duree: number) {
+  const arrondi5 = (n: number) => 5 * Math.round(n / 5);
+  const borne = (n: number, min: number, max: number) => Math.min(max, Math.max(min, n));
+  const echauffement = borne(arrondi5(duree * 0.15), 10, 15);
+  const situationComplexe = arrondi5(duree * 0.2);
+  const retourCalme = borne(arrondi5(duree * 0.1), 5, 10);
+  const cardio = Math.round(echauffement * 0.25);
+  const articulaire = Math.round(echauffement * 0.3);
+  const recuperation = Math.floor(retourCalme / 2);
+  return {
+    echauffement,
+    apprentissage: duree - echauffement - situationComplexe - retourCalme,
+    situationComplexe,
+    retourCalme,
+    cardio,
+    articulaire,
+    specifique: echauffement - cardio - articulaire,
+    recuperation,
+    bilan: retourCalme - recuperation,
+  };
+}
+
+// =====================================================
 // HELPERS - SUPABASE CLIENT (pour RAG)
 // =====================================================
 
@@ -676,6 +715,7 @@ ${chunk.content}
 
     const pedagogyDescription = pedagogies.find(p => p.value === data.pedagogy_type)?.description ?? data.pedagogy_type;
     const isEPS = data.subject.toLowerCase().includes('eps') || data.subject.toLowerCase().includes('sport') || data.subject.toLowerCase().includes('éducation physique');
+    const eps = repartitionEPS(parseInt(data.duration, 10));
 
     // Instruction renforcée pour Mistral
     const noMetaInstruction = aiConfig.model === 'mistral-medium-latest'
@@ -820,10 +860,11 @@ ${isEPS ? `
    - Temps de verbalisation des sensations et stratégies
 
 **STRUCTURE TEMPORELLE EPS (${data.duration} min) :**
-- Échauffement : 12-15 min (obligatoire et spécifique)
-- Corps de séance (apprentissage moteur) : ${Math.floor(parseInt(data.duration) * 0.55)} min
-- Situation complexe/jeu : ${Math.floor(parseInt(data.duration) * 0.2)} min  
-- Retour au calme + bilan : 8-10 min
+- Échauffement : ${eps.echauffement} min (obligatoire et spécifique)
+- Corps de séance (apprentissage moteur) : ${eps.apprentissage} min
+- Situation complexe/jeu : ${eps.situationComplexe} min
+- Retour au calme + bilan : ${eps.retourCalme} min
+- Total : ${eps.echauffement} + ${eps.apprentissage} + ${eps.situationComplexe} + ${eps.retourCalme} = ${data.duration} min
 ` : `
 ═══════════════════════════════════════════════════════════════
           📚 SPÉCIFICITÉS DISCIPLINAIRES - ${data.subject.toUpperCase()}
@@ -903,7 +944,7 @@ ${isEPS ? `### Aménagement de l'espace
 ## ⏰ Déroulé détaillé de la séance
 
 ${isEPS ? `
-### 🔥 **Phase 1 : Échauffement** — 12-15 min
+### 🔥 **Phase 1 : Échauffement** — ${eps.echauffement} min
 > **Modalité :** Collectif puis vagues/binômes
 
 #### Consignes organisationnelles
@@ -914,9 +955,9 @@ ${isEPS ? `
 #### Déroulement
 | Temps | Exercice | Consignes de réalisation | Critères de réussite |
 |-------|----------|--------------------------|---------------------|
-| 3 min | [Activation cardio] | [Consigne motrice précise] | [Observable] |
-| 4 min | [Mobilisation articulaire] | [Consigne motrice précise] | [Observable] |
-| 5 min | [Échauffement spécifique APSA] | [Consigne motrice précise] | [Observable] |
+| ${eps.cardio} min | [Activation cardio] | [Consigne motrice précise] | [Observable] |
+| ${eps.articulaire} min | [Mobilisation articulaire] | [Consigne motrice précise] | [Observable] |
+| ${eps.specifique} min | [Échauffement spécifique APSA] | [Consigne motrice précise] | [Observable] |
 
 #### Interventions enseignant
 - **Relance si passivité :** "[Formulation exacte]"
@@ -924,7 +965,7 @@ ${isEPS ? `
 
 ---
 
-### 💪 **Phase 2 : Apprentissage moteur** — ${Math.floor(parseInt(data.duration) * 0.55)} min
+### 💪 **Phase 2 : Apprentissage moteur** — ${eps.apprentissage} min
 > **Modalité :** [Ateliers/Vagues/Opposition]
 
 #### Situation d'apprentissage 1 : [Nom explicite]
@@ -957,7 +998,7 @@ ${isEPS ? `
 
 ---
 
-### 🎯 **Phase 3 : Situation complexe / Match** — ${Math.floor(parseInt(data.duration) * 0.2)} min
+### 🎯 **Phase 3 : Situation complexe / Match** — ${eps.situationComplexe} min
 > **Modalité :** [Opposition/Coopération]
 
 **But :** [Application des apprentissages en situation de référence]
@@ -977,14 +1018,14 @@ ${isEPS ? `
 
 ---
 
-### 🧘 **Phase 4 : Retour au calme et bilan** — 8-10 min
+### 🧘 **Phase 4 : Retour au calme et bilan** — ${eps.retourCalme} min
 > **Modalité :** Collectif assis
 
-**Récupération (5 min) :**
+**Récupération (${eps.recuperation} min) :**
 - [Étirements spécifiques avec consignes précises]
 - [Exercices respiratoires]
 
-**Bilan collectif (5 min) :**
+**Bilan collectif (${eps.bilan} min) :**
 - **Question 1 :** "Qu'avez-vous appris à faire aujourd'hui ?" → [Réponse attendue]
 - **Question 2 :** "Qu'est-ce qui vous a aidé à réussir ?" → [Réponse attendue]
 - **Question 3 :** "Quelle difficulté reste à travailler ?" → [Piste pour prochaine séance]

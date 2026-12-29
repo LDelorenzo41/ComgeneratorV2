@@ -34,9 +34,11 @@
 //   src/components/ui/MermaidBlock.tsx, puis analyse par la version de mermaid
 //   installée) ; graphiques ```chart refusés par ChartBlock.tsx ; images
 //   externes ; nombre de lignes du plus grand tableau (« lignesTableau ») ;
-//   faits attendus et formules interdites (expressions régulières du cas,
-//   « attendus » et « interdits »). Les crédits sont comparés à la fourchette
-//   du cas (« aide »), tirée des estimations de l'aide intégrée.
+//   séances : somme des durées annoncées dans les titres de phase, comparée
+//   à la durée demandée ; faits attendus et formules interdites (expressions
+//   régulières du cas, « attendus » et « interdits »). Les crédits sont
+//   comparés à la fourchette du cas (« aide »), tirée des estimations de
+//   l'aide intégrée.
 // - Scénarios : leur page n'utilise pas le rendu Markdown commun ; les
 //   contrôles de tableaux, diagrammes, graphiques et formules y sont remplacés
 //   par ceux de la page (src/pages/ScenarioPedagogiquePage.tsx) : séances lues
@@ -275,6 +277,18 @@ function formules(texte) {
   });
 }
 
+// --- Séances : durée annoncée dans chaque titre de phase (« ### … Phase 2 :
+// … — 35 min »), [min, max] pour une fourchette (« 12-15 min »), null si le
+// titre n'en donne pas. Leur somme doit faire la durée demandée.
+function dureesPhases(texte) {
+  return [...texte.matchAll(/^#{2,4}[^\n]*?\bPhase\s*\d+\b([^\n]*)$/gim)].map(([, suite]) => {
+    const f = suite.match(/(\d+)\s*(?:-|–|à)\s*(\d+)\s*min/i);
+    if (f) return [Number(f[1]), Number(f[2])];
+    const d = suite.match(/(\d+)\s*min/i);
+    return d ? [Number(d[1]), Number(d[1])] : null;
+  });
+}
+
 // --- Scénarios : fonctions de lecture de la page, extraites telles quelles.
 // La page n'affiche dans les cellules que gras, italique, code et <br>, et
 // dans les notes que les titres ## et ###, les lignes en gras et les puces.
@@ -316,7 +330,8 @@ async function analyser(cas, contenu, m, statut, res, duree) {
   const alertes = [];
   const remarques = [];
   const mesures = { caracteres: contenu.length, tableaux: 0, lignesTableauMax: 0, diagrammes: 0, diagrammesAffichables: 0, graphiques: 0, graphiquesValides: 0, formules: 0, formulesValides: 0,
-    ...(FONCTION === 'scenario' && { seances: 0, seancesAttendues: Number(cas.entree?.nombreSeances) || 0 }) };
+    ...(FONCTION === 'scenario' && { seances: 0, seancesAttendues: Number(cas.entree?.nombreSeances) || 0 }),
+    ...(FONCTION === 'lessons' && { dureePhases: null }) };
   if (statut !== 200) alertes.push(`HTTP ${statut}${res.error ? ` (${res.error})` : ''}`);
   if (statut === 200 && !contenu) alertes.push('réponse vide');
   if (m.appelsIA.some((a) => a.fin === 'length')) alertes.push('réponse tronquée (plafond de tokens atteint)');
@@ -370,6 +385,17 @@ async function analyserRendu(cas, contenu, alertes, remarques, mesures) {
   }
   // L'export PDF des séances (jsPDF, texte seul) écrit les formules telles quelles
   if (FONCTION === 'lessons' && mesures.formules) remarques.push(`${mesures.formules} formule(s) LaTeX : affichées à l'écran, brutes dans l'export PDF`);
+  if (FONCTION === 'lessons') {
+    const phases = dureesPhases(normaliser(contenu));
+    if (phases.length) {
+      const bas = phases.reduce((s, p) => s + (p?.[0] ?? 0), 0);
+      const haut = phases.reduce((s, p) => s + (p?.[1] ?? 0), 0);
+      const demandee = Number(cas.entree?.duration);
+      mesures.dureePhases = bas === haut ? String(bas) : `${bas} à ${haut}`;
+      if (phases.includes(null)) alertes.push(`${phases.filter((p) => !p).length} titre(s) de phase sans durée`);
+      else if (bas !== demandee || haut !== demandee) alertes.push(`phases : ${mesures.dureePhases} min au total au lieu de ${demandee}`);
+    }
+  }
   if (/!\[[^\]]*\]\(\s*(https?:)?\/\//.test(contenu) || /<img[^>]+src=["']?(https?:)?\/\//i.test(contenu)) {
     alertes.push("image externe (ne s'affichera pas)");
   }
@@ -454,7 +480,7 @@ const raisonnementDe = (r) => r.appelsIA.reduce((s, a) => s + (a.usage?.completi
 const horsAide = (cas, r) => cas.aide && typeof r.credits === 'number' && (r.credits < cas.aide[0] || r.credits > cas.aide[1]);
 const resume = (me) => (FONCTION === 'scenario'
   ? `${me.caracteres} caractères, ${me.seances}/${me.seancesAttendues} séances lues par la page`
-  : `${me.caracteres} caractères, ${me.tableaux} tableau(x), ${me.diagrammes} diagramme(s), ${me.graphiques} graphique(s), ${me.formules} formule(s)`);
+  : `${me.caracteres} caractères, ${me.tableaux} tableau(x), ${me.diagrammes} diagramme(s), ${me.graphiques} graphique(s), ${me.formules} formule(s)${me.dureePhases ? `, phases : ${me.dureePhases} min` : ''}`);
 const lignes = [`# Banc d'essai ${FONCTION} — ${new Date().toISOString().slice(0, 16)}`, '',
   `Variantes : ${variantes.map((v) => v.label).join(' · ')}. Essais par variante : ${ESSAIS}.${SIMULATION !== null ? ' **IA simulée** (--simuler-ia).' : ''}`, ''];
 CAS.forEach((cas, i) => {
@@ -483,6 +509,7 @@ const colonnes = FONCTION === 'scenario'
     ['Diagrammes affichables', (rs) => fraction(rs, 'diagrammes', 'diagrammesAffichables')],
     ['Graphiques valides', (rs) => fraction(rs, 'graphiques', 'graphiquesValides')],
     ['Formules valides', (rs) => fraction(rs, 'formules', 'formulesValides')],
+    ...(FONCTION === 'lessons' ? [['Phases totalisant la durée', (rs) => `${rs.filter((r) => r.mesures.dureePhases === String(Number(CAS[r.numero - 1].entree?.duration))).length}/${rs.length}`]] : []),
   ];
 lignes.push('## Bilan', '',
   `| Variante | Réponses | Avec alerte | Tronquées | Durée moyenne | Durée max | Tokens moyens | Crédits moyens | Hors fourchette de l'aide | Caractères moyens | ${colonnes.map(([titre]) => titre).join(' | ')} |`,
